@@ -17,6 +17,15 @@
 
     <config name="minimum_supported_wp_version" value="5.0"/>
 
+    <!--
+        PHP compatibility: report any syntax, function, constant or extension
+        that is unavailable, deprecated or removed on a PHP version the plugin
+        supports. Must match "Requires PHP" in the plugin header (VersionTest
+        enforces this). The open range ("7.4-") covers every later release
+        PHPCompatibility knows about.
+    -->
+    <config name="testVersion" value="7.4-"/>
+
     <rule ref="WordPress-Core">
         <!--
             Docblocks for all classes/methods/properties are intentionally deferred.
@@ -38,6 +47,20 @@
         <exclude name="WordPress.DB.PreparedSQL.NotPrepared"/>
         <exclude name="WordPress.DB.PreparedSQLPlaceholders"/>
     </rule>
+    <!--
+        PHPCompatibilityWP: PHPCompatibility minus false positives for polyfills
+        WordPress core ships. Promoted to errors because it reports deprecated
+        and removed functions as warnings, which warning-severity=0 discards.
+
+        PHPCompatibility 9.3.5 predates PHP 8: it does not know 8.x syntax
+        (match, ?->, enums, named arguments, ...) or 8.x functions. The CI syntax
+        job runs php -l under PHP 7.4 to catch the syntax; 10.x (which knows
+        8.x) needs PHPCS 4, which WPCS does not support yet.
+    -->
+    <rule ref="PHPCompatibilityWP">
+        <type>error</type>
+    </rule>
+
     <rule ref="WordPress-Extra">
         <exclude name="Squiz.Commenting"/>
         <exclude name="WordPress.DB.DirectDatabaseQuery"/>

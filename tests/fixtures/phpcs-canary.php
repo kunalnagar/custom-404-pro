@@ -57,3 +57,20 @@ function c4p_phpcs_canary_request_without_nonce() {
 	// WordPress.Security.NonceVerification.Recommended.
 	return sanitize_text_field( wp_unslash( $_REQUEST['action'] ?? '' ) );
 }
+
+/**
+ * Canary: functions and extensions removed in a PHP version the plugin supports.
+ *
+ * Only constructs PHP 7.4 can still parse belong here: the CI syntax job runs
+ * php -l on every file, this one included, under PHP 7.4.
+ *
+ * @param array $items Items.
+ * @return mixed
+ */
+function c4p_phpcs_canary_removed_php_features( array $items ) {
+	// PHPCompatibility.FunctionUse.RemovedFunctions.eachDeprecated (removed in PHP 8.0).
+	$first = each( $items );
+
+	// PHPCompatibility.Extensions.RemovedExtensions.mysql_DeprecatedRemoved (removed in PHP 7.0).
+	return mysql_query( 'SELECT 1' ) ? $first : null;
+}

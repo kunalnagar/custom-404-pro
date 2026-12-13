@@ -9,14 +9,20 @@ on:
 
 jobs:
   lint-syntax:
-    name: PHP Syntax Lint
+    name: PHP Syntax Lint (PHP ${{ matrix.php }})
     runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        # 7.4 is the floor declared in "Requires PHP": its parser rejects any
+        # PHP 8.x syntax (match, ?->, enums, named arguments, constructor
+        # promotion, readonly), which PHPCompatibility 9.3.5 cannot detect.
+        php: ['7.4', '8.3']
     steps:
       - uses: actions/checkout@v4
-      - name: Setup PHP
+      - name: Setup PHP ${{ matrix.php }}
         uses: shivammathur/setup-php@v2
         with:
-          php-version: '8.3'
+          php-version: ${{ matrix.php }}
       - name: Check PHP syntax
         run: find . -name "*.php" -not -path "./vendor/*" | xargs -I {} php -l {}
 
