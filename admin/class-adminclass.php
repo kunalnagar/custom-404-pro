@@ -130,7 +130,14 @@ class AdminClass {
 		if ( check_admin_referer( 'form-settings-global-redirect', 'form-settings-global-redirect' ) && current_user_can( 'manage_options' ) ) {
 			$mode = isset( $_POST['mode'] ) ? sanitize_text_field( wp_unslash( $_POST['mode'] ) ) : '';
 			$page = isset( $_POST['mode_page'] ) ? sanitize_text_field( wp_unslash( $_POST['mode_page'] ) ) : '';
-			$url  = isset( $_POST['mode_url'] ) ? sanitize_text_field( wp_unslash( $_POST['mode_url'] ) ) : '';
+			$url  = isset( $_POST['mode_url'] ) ? self::sanitize_redirect_url( wp_unslash( $_POST['mode_url'] ) ) : ''; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- sanitize_redirect_url() runs esc_url_raw().
+			if ( 'url' === $mode && '' === $url ) {
+				$message = rawurlencode( __( 'Please enter a valid URL starting with http:// or https://.', 'custom-404-pro' ) );
+				if ( wp_safe_redirect( admin_url( 'admin.php?page=c4p-settings&tab=global-redirect&c4pmessage=' . $message . '&c4pmessageType=error' ) ) ) {
+					exit;
+				}
+				return;
+			}
 			self::update_mode( $mode, $page, $url );
 			$message = rawurlencode( __( 'Saved!', 'custom-404-pro' ) );
 			if ( wp_safe_redirect( admin_url( 'admin.php?page=c4p-settings&tab=global-redirect&c4pmessage=' . $message . '&c4pmessageType=success' ) ) ) {
@@ -239,11 +246,36 @@ class AdminClass {
 					}
 				}
 			} elseif ( 'url' === ( $options['mode'] ?? '' ) ) {
-				if ( wp_safe_redirect( $options['mode_url'] ?? '', (int) ( $options['redirect_error_code'] ?? 302 ) ) ) {
+				$url = self::sanitize_redirect_url( $options['mode_url'] ?? '' );
+				// Not wp_safe_redirect(): the target is an address the administrator
+				// typed in, normally on another site, and wp_safe_redirect() replaces
+				// any host outside allowed_redirect_hosts with wp-admin. Between 3.12.3
+				// and 3.16.2 that sent every visitor who hit a 404 to the login screen.
+				if ( '' !== $url && wp_redirect( $url, (int) ( $options['redirect_error_code'] ?? 302 ), 'Custom 404 Pro' ) ) { // phpcs:ignore WordPress.Security.SafeRedirect.wp_redirect_wp_redirect -- admin-configured, deliberately off-site target.
 					exit;
 				}
 			}
 		}
+	}
+
+	/**
+	 * Sanitises the custom redirect URL.
+	 *
+	 * Used when the setting is saved and again before redirecting, so a value
+	 * stored by an older version (which only ran sanitize_text_field()) is held
+	 * to the same rule. Only http and https survive: anything else, such as a
+	 * javascript: or data: URL, comes back as an empty string.
+	 *
+	 * @since 3.16.3
+	 * @param mixed $url Raw URL.
+	 * @return string Sanitised URL, or '' when it is not a usable http(s) URL.
+	 */
+	public static function sanitize_redirect_url( $url ): string {
+		$url = trim( (string) $url );
+		if ( '' === $url ) {
+			return '';
+		}
+		return esc_url_raw( $url, array( 'http', 'https' ) );
 	}
 
 	/**
