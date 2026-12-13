@@ -89,7 +89,7 @@ Please open an issue on [GitHub](https://github.com/kunalnagar/custom-404-pro/is
 == Upgrade Notice ==
 
 = 3.16.0 =
-Adds an index to the 404 logs table and widens its ID column. The change is applied once, on the first WordPress admin page load after updating; front-end visitors never trigger it. On a table of a million rows this took about three seconds in testing. If your logs table is very large, consider setting a retention limit under Settings > General before updating.
+Updates the logs table once, on the first admin page load after updating (about 3 seconds per million rows in testing; visitors never trigger it). If your logs table is very large, set a retention limit under Settings > General first.
 
 = 3.15.2 =
 Confirms compatibility with WordPress 7.1. The declared minimum WordPress version has been corrected from 3.0.1 to 5.0 to match what the plugin actually supports.
