@@ -45,7 +45,8 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          # Oldest combination we still support.
+          # The plugin's minimum WordPress ("Requires at least"). Keep the two in
+          # step: IntegrationWorkflowTest fails the build when they differ.
           - php: '8.1'
             wp: '6.4'
           # The release readme.txt declares as "Tested up to". Pinned explicitly

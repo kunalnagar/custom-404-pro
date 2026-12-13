@@ -15,7 +15,7 @@
     <!-- Do not fail CI on warnings — only errors count -->
     <arg name="warning-severity" value="0"/>
 
-    <config name="minimum_supported_wp_version" value="5.0"/>
+    <config name="minimum_supported_wp_version" value="6.4"/>
 
     <!--
         PHP compatibility: report any syntax, function, constant or extension

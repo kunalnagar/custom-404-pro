@@ -4,7 +4,7 @@
  * Plugin URI: https://wordpress.org/plugins/custom-404-pro/
  * Description: Override the default 404 page with any page or a custom URL from the Admin Panel.
  * Version: 3.16.2
- * Requires at least: 5.0
+ * Requires at least: 6.4
  * Requires PHP: 7.4
  * Author: Kunal Nagar
  * Author URI: https://www.kunalnagar.in
