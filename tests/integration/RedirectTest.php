@@ -330,6 +330,35 @@ class C404P_Integration_RedirectTest extends WP_UnitTestCase {
 	}
 
 	/**
+	 * The notification is sent from the site's own domain, not the admin's.
+	 *
+	 * Regression: the mail carried "From: Site Admin <admin_email>". With an
+	 * admin address on gmail.com that claims a domain the site's server is not
+	 * allowed to send for, so DMARC sends the alert to spam or rejects it.
+	 * The test reads the sender PHPMailer would actually use.
+	 */
+	public function test_notification_is_sent_from_the_sites_domain_not_the_admins() {
+		update_option( 'admin_email', 'owner@gmail.example' );
+		$this->helpers->update_settings(
+			array(
+				'logging_enabled' => true,
+				'send_email'      => true,
+			)
+		);
+		reset_phpmailer_instance();
+
+		$this->admin->custom_404_pro_redirect();
+
+		$mailer = tests_retrieve_phpmailer_instance();
+		$this->assertSame( 'owner@gmail.example', $mailer->get_recipient( 'to' )->address, 'The alert still goes to the admin.' );
+		$this->assertNotSame( 'owner@gmail.example', $mailer->From, 'The alert must not claim to come from the admin address.' );
+
+		$site_host = (string) wp_parse_url( network_home_url(), PHP_URL_HOST );
+		$this->assertSame( 'wordpress@' . preg_replace( '/^www\\./', '', $site_host ), $mailer->From, 'The alert should use core\'s default sender on the site\'s domain.' );
+		$this->assertSame( 'text/html', $mailer->ContentType, 'The alert is still HTML.' );
+	}
+
+	/**
 	 * URL mode does not redirect a 404 to the URL that produced it.
 	 */
 	public function test_url_mode_does_not_redirect_to_the_url_that_404d() {
