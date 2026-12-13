@@ -80,6 +80,7 @@ class LogsClass extends WP_List_Table {
 	 * large log tables.
 	 *
 	 * @since 3.15.4 Pagination moved into SQL; clause order corrected.
+ * @since 3.16.3 Shows and searches percent-encoded values as stored.
 	 */
 	public function prepare_items() {
 		global $wpdb;
@@ -93,12 +94,14 @@ class LogsClass extends WP_List_Table {
 		$table   = $wpdb->prefix . $helpers->table_logs;
 
 		// WHERE must be built first: appending ORDER BY before it is invalid SQL.
-		$where = '';
-		if ( array_key_exists( 's', $_GET ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
-			$search = sanitize_text_field( wp_unslash( $_GET['s'] ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
-			if ( '' !== $search ) {
-				$where = $this->build_search_clause( $search );
-			}
+		// The term is not run through sanitize_text_field(): that deletes every
+		// %XX sequence, and logged paths are stored percent-encoded, so a search
+		// for "caf%C3%A9" became a search for "caf". It only reaches SQL through
+		// esc_like() and prepare() in build_search_clause().
+		$where  = '';
+		$search = isset( $_GET['s'] ) && is_string( $_GET['s'] ) ? trim( wp_unslash( $_GET['s'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
+		if ( '' !== $search ) {
+			$where = $this->build_search_clause( $search );
 		}
 
 		// Count every matching row so pagination reports the real total.
@@ -128,15 +131,19 @@ class LogsClass extends WP_List_Table {
 
 		$sql_data = $wpdb->get_results( $sql ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared
 
+		// Values are kept exactly as stored and escaped where they are printed
+		// (column_default(), column_ip(), column_cb()). Before 3.16.3 they went
+		// through sanitize_text_field(), which deletes every %XX sequence, so a
+		// logged "/caf%C3%A9" was listed as "/caf" and a path in Chinese as "//".
 		$data = array();
 		foreach ( (array) $sql_data as $row ) {
 			$data[] = array(
 				'id'         => (int) $row->id,
-				'ip'         => sanitize_text_field( $row->ip ),
-				'path'       => sanitize_text_field( $row->path ),
-				'referer'    => sanitize_text_field( $row->referer ),
-				'user_agent' => sanitize_text_field( $row->user_agent ),
-				'created'    => sanitize_text_field( $row->created ),
+				'ip'         => (string) $row->ip,
+				'path'       => (string) $row->path,
+				'referer'    => (string) $row->referer,
+				'user_agent' => (string) $row->user_agent,
+				'created'    => (string) $row->created,
 			);
 		}
 
