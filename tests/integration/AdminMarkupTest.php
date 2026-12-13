@@ -168,4 +168,100 @@ class C404P_Integration_AdminMarkupTest extends WP_UnitTestCase {
 
 		$this->assertSame( array( '/third', '/second', '/first' ), wp_list_pluck( $table->items, 'path' ) );
 	}
+
+	/**
+	 * Inserts one log row as the 404 handler would store it.
+	 *
+	 * @param string $path       Path, percent-encoded as esc_url_raw() leaves it.
+	 * @param string $referer    Referer.
+	 * @param string $user_agent User agent.
+	 */
+	private function add_log( string $path, string $referer = '', string $user_agent = 'PHPUnit' ) {
+		$log             = new stdClass();
+		$log->ip         = '203.0.113.7';
+		$log->path       = $path;
+		$log->referer    = $referer;
+		$log->user_agent = $user_agent;
+		Helpers::singleton()->create_logs( array( $log ), false );
+	}
+
+	/**
+	 * Text of every cell in one column of the rendered logs table.
+	 *
+	 * @param DOMXPath $xpath  Rendered page.
+	 * @param string   $column Column key, e.g. path.
+	 * @return string[]
+	 */
+	private function column_text( DOMXPath $xpath, string $column ): array {
+		$cells = array();
+		foreach ( $xpath->query( '//table//td[contains(concat(" ", @class, " "), " column-' . $column . ' ")]' ) as $cell ) {
+			$cells[] = trim( $cell->textContent );
+		}
+		return $cells;
+	}
+
+	/**
+	 * The Logs screen shows a percent-encoded path exactly as it was logged.
+	 *
+	 * Regression: rows went through sanitize_text_field(), which deletes every
+	 * %XX sequence, so the screen listed paths that were never requested.
+	 *
+	 * @dataProvider encoded_paths
+	 *
+	 * @param string $path Logged path.
+	 */
+	public function test_logs_screen_shows_encoded_paths_as_logged( string $path ) {
+		$this->add_log( $path, 'https://example.com/from%20here' );
+
+		$xpath = $this->render( 'page_logs', array( 'page' => 'c4p-main' ) );
+
+		$this->assertContains( $path, $this->column_text( $xpath, 'path' ) );
+		$this->assertContains( 'https://example.com/from%20here', $this->column_text( $xpath, 'referer' ) );
+	}
+
+	/**
+	 * Paths the 404 handler stores with percent-encoding.
+	 *
+	 * @return array<string, array{0: string}>
+	 */
+	public function encoded_paths(): array {
+		return array(
+			'accented slug' => array( '/caf%C3%A9-menu' ),
+			'space in file' => array( '/files/annual%20report%202025.pdf' ),
+			'query string'  => array( '/search?q=red%20shoes' ),
+			'CJK slug'      => array( '/%E4%B8%AD%E6%96%87/' ),
+		);
+	}
+
+	/**
+	 * Searching for a percent-encoded path finds that row and no others.
+	 *
+	 * The search term was stripped the same way, so "caf%C3%A9" searched for
+	 * "caf" and matched every path that merely started with it.
+	 */
+	public function test_search_matches_percent_encoded_text() {
+		$this->add_log( '/caf%C3%A9-menu' );
+		$this->add_log( '/cafeteria' );
+
+		$xpath = $this->render( 'page_logs', array( 'page' => 'c4p-main', 's' => 'caf%C3%A9' ) );
+
+		$this->assertSame( array( '/caf%C3%A9-menu' ), $this->column_text( $xpath, 'path' ) );
+	}
+
+	/**
+	 * Logged values are printed as text, never as markup.
+	 *
+	 * Request headers are attacker-controlled. Rows are no longer passed
+	 * through sanitize_text_field(), so this checks the output escaping that
+	 * now protects the screen on its own.
+	 */
+	public function test_logged_markup_is_printed_as_text() {
+		$payload = '<img src=x onerror=alert(1)>';
+		$this->add_log( '/xss', '', $payload );
+
+		$xpath = $this->render( 'page_logs', array( 'page' => 'c4p-main' ) );
+
+		$this->assertSame( 0, $xpath->query( '//table//img' )->length, 'A logged user agent must not become an element.' );
+		$this->assertContains( $payload, $this->column_text( $xpath, 'user_agent' ) );
+	}
 }
