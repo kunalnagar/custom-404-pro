@@ -84,12 +84,20 @@ class C404P_Integration_JapaneseTranslationTest extends WP_UnitTestCase {
 		$_GET     = array( 'page' => 'c4p-main' );
 		$_REQUEST = $_GET;
 
+		// WordPress 6.4 prints the bulk actions and Export only for a table with rows.
+		$log             = new stdClass();
+		$log->ip         = '203.0.113.7';
+		$log->path       = '/missing';
+		$log->referer    = '';
+		$log->user_agent = 'PHPUnit';
+		Helpers::singleton()->create_logs( array( $log ), false );
+
 		ob_start();
 		( new AdminClass() )->page_logs();
 		$html = (string) ob_get_clean();
 
 		$this->assertStringContainsString( '<h1>ログ</h1>', $html );
-		$this->assertStringContainsString( 'ログの総数: 0件', $html );
+		$this->assertStringContainsString( 'ログの総数: 1件', $html );
 		$this->assertStringContainsString( '>すべて削除<', $html );
 		$this->assertStringContainsString( '>すべてエクスポート (.csv)<', $html );
 	}
