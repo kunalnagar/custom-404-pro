@@ -138,6 +138,10 @@ Like the plugin? [Buy me a coffee via PayPal](https://www.paypal.me/kunalnagar/1
 
 See [WordPress.org changelog](https://wordpress.org/plugins/custom-404-pro/changelog/) for the full history.
 
+### 3.18.0
+- Bundled Japanese translation (machine-assisted; a WordPress.org language pack takes precedence once one exists).
+- New [translation guide](CONTRIBUTING.md#translations), translation issue form, and `composer i18n:update` / `composer i18n:compile` helpers.
+
 ### 3.17.0
 - Requires WordPress 6.4 or later (was 5.0).
 - Fix URL-mode redirects to other sites, bulk Delete, redirect loops, spoofable logged IPs (see the new `custom_404_pro_client_ip` filter), Multisite activation scope, URL-controlled admin notices, encoded paths on the Logs screen, notification email sender, log time zones, and CSV export paging.
