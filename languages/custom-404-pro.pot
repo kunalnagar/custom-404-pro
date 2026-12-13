@@ -2,21 +2,22 @@
 # This file is distributed under the GPL-2.0+.
 msgid ""
 msgstr ""
-"Project-Id-Version: Custom 404 Pro 3.16.2\n"
+"Project-Id-Version: Custom 404 Pro 3.17.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/custom-404-pro\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-08-30T02:17:26+00:00\n"
+"POT-Creation-Date: 2026-12-13T14:09:54+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: custom-404-pro\n"
 
 #. Plugin Name of the plugin
 #: custom-404-pro.php
-#: admin/class-adminclass.php:32
+#: admin/class-adminclass.php:36
+#: admin/class-adminclass.php:493
 msgid "Custom 404 Pro"
 msgstr ""
 
@@ -40,309 +41,376 @@ msgstr ""
 msgid "https://www.kunalnagar.in"
 msgstr ""
 
-#: admin/class-adminclass.php:33
-#: admin/views/logs.php:20
+#: admin/class-adminclass.php:37
+#: admin/views/logs.php:24
 msgid "Logs"
 msgstr ""
 
-#: admin/class-adminclass.php:34
-#: admin/views/settings.php:14
+#: admin/class-adminclass.php:38
+#: admin/views/settings.php:18
 msgid "Settings"
 msgstr ""
 
-#: admin/class-adminclass.php:35
+#: admin/class-adminclass.php:39
 msgid "About"
 msgstr ""
 
-#: admin/class-adminclass.php:135
-#: admin/class-adminclass.php:169
+#: admin/class-adminclass.php:149
 msgid "Saved!"
 msgstr ""
 
-#: admin/class-adminclass.php:188
+#: admin/class-adminclass.php:151
+msgid "Please enter a valid URL starting with http:// or https://."
+msgstr ""
+
+#: admin/class-adminclass.php:153
 msgid "Log(s) successfully deleted!"
 msgstr ""
 
-#: admin/class-adminclass.php:193
+#: admin/class-adminclass.php:155
 msgid "Please select a few logs to delete and try again."
 msgstr ""
 
-#: admin/class-adminclass.php:200
+#: admin/class-adminclass.php:157
 msgid "All Logs successfully deleted!"
 msgstr ""
 
 #. translators: %d: number of log rows pruned
-#: admin/class-adminclass.php:211
+#: admin/class-adminclass.php:163
 #, php-format
 msgid "Pruned %d log row."
 msgid_plural "Pruned %d log rows."
 msgstr[0] ""
 msgstr[1] ""
 
-#: admin/class-adminclass.php:355
+#: admin/class-adminclass.php:488
+msgid "The 404 log is not linked to user accounts or email addresses, so WordPress's personal data export and erasure tools cannot find it. To remove someone's entries, search the log for their IP address and delete the results."
+msgstr ""
+
+#: admin/class-adminclass.php:489
+msgid "Suggested text:"
+msgstr ""
+
+#: admin/class-adminclass.php:490
+msgid "When you request a page on this site that does not exist, we may record the request so that broken links can be found and fixed. The record holds the address you requested, the page that linked to it, your browser's user agent string, the time, and your IP address."
+msgstr ""
+
+#: admin/class-adminclass.php:491
+msgid "These records are stored in this site's database, are not shared with third parties, and are deleted after the retention period the site has set, or by an administrator. The site administrator may also receive them by email."
+msgstr ""
+
+#: admin/class-adminclass.php:594
 msgid "Here are the 404 Log Details:"
 msgstr ""
 
-#: admin/class-adminclass.php:358
+#: admin/class-adminclass.php:597
 msgid "Site"
 msgstr ""
 
-#: admin/class-adminclass.php:362
+#: admin/class-adminclass.php:601
 msgid "User IP"
 msgstr ""
 
-#: admin/class-adminclass.php:366
+#: admin/class-adminclass.php:605
 msgid "404 Path"
 msgstr ""
 
-#: admin/class-adminclass.php:370
-#: admin/class-logsclass.php:235
+#: admin/class-adminclass.php:609
+#: admin/class-logsclass.php:257
 msgid "Referer"
 msgstr ""
 
-#: admin/class-adminclass.php:374
-#: admin/class-logsclass.php:236
+#: admin/class-adminclass.php:613
+#: admin/class-logsclass.php:258
 msgid "User Agent"
 msgstr ""
 
 #. translators: email subject sent to the site admin when a 404 is logged
-#: admin/class-adminclass.php:381
+#: admin/class-adminclass.php:620
 msgid "404 Error on Site"
 msgstr ""
 
-#: admin/class-logsclass.php:233
+#: admin/class-logsclass.php:255
 msgid "IP"
 msgstr ""
 
-#: admin/class-logsclass.php:234
+#: admin/class-logsclass.php:256
 msgid "Path"
 msgstr ""
 
-#: admin/class-logsclass.php:237
+#: admin/class-logsclass.php:259
 msgid "Created"
 msgstr ""
 
-#: admin/class-logsclass.php:302
-#: admin/class-logsclass.php:334
+#: admin/class-logsclass.php:343
+#: admin/class-logsclass.php:375
 msgid "Delete"
 msgstr ""
 
 #. translators: %s: the 404 path recorded in this log row
-#: admin/class-logsclass.php:323
+#: admin/class-logsclass.php:364
 #, php-format
 msgid "Select log entry for %s"
 msgstr ""
 
-#: admin/class-logsclass.php:335
+#: admin/class-logsclass.php:376
 msgid "Delete All"
 msgstr ""
 
-#: admin/class-logsclass.php:336
+#: admin/class-logsclass.php:377
 msgid "Export All (.csv)"
 msgstr ""
 
-#: admin/views/about.php:23
+#: admin/views/about.php:19
+#: admin/views/about.php:69
+msgid "(opens in a new tab)"
+msgstr ""
+
+#: admin/views/about.php:24
 msgid "Custom 404 Pro Info"
 msgstr ""
 
-#: admin/views/about.php:28
+#: admin/views/about.php:29
 msgid "About the Author"
 msgstr ""
 
-#: admin/views/about.php:45
+#: admin/views/about.php:37
+msgid "Hi."
+msgstr ""
+
+#. translators: %s: the author's name, in bold
+#: admin/views/about.php:41
+#, php-format
+msgid "My name is %s and I'm a Front-End Web Developer."
+msgstr ""
+
+#. translators: 1: opening link tag, 2: closing link tag
+#: admin/views/about.php:49
+#, php-format
+msgid "For more info and résumé, you can visit my %1$swebsite%2$s."
+msgstr ""
+
+#: admin/views/about.php:63
 msgid "Like the plugin?"
 msgstr ""
 
-#: admin/views/about.php:59
+#: admin/views/about.php:68
+msgid "Donate with PayPal"
+msgstr ""
+
+#: admin/views/about.php:75
 msgid "Plugin Info"
 msgstr ""
 
-#: admin/views/about.php:62
+#: admin/views/about.php:78
 msgid "Name:"
 msgstr ""
 
-#: admin/views/about.php:68
+#: admin/views/about.php:84
 msgid "Version:"
 msgstr ""
 
-#: admin/views/about.php:74
+#: admin/views/about.php:90
 msgid "Author:"
 msgstr ""
 
-#: admin/views/about.php:80
+#: admin/views/about.php:96
 msgid "Email:"
 msgstr ""
 
-#: admin/views/about.php:86
+#: admin/views/about.php:102
 msgid "Need help?"
 msgstr ""
 
-#: admin/views/about.php:88
+#: admin/views/about.php:104
 msgid "Create an Issue"
 msgstr ""
 
 #. translators: %d: number of log rows
-#: admin/views/logs.php:27
+#: admin/views/logs.php:31
 #, php-format
 msgid "Total log entries: %d"
 msgstr ""
 
 #. translators: 1: current log count, 2: max log count
-#: admin/views/logs.php:44
+#: admin/views/logs.php:48
 #, php-format
 msgid "Log table is at %1$d of %2$d rows (90%% threshold reached). Consider pruning or raising the Max Log Count setting."
 msgstr ""
 
-#: admin/views/logs.php:57
+#: admin/views/logs.php:61
 msgid "Prune Logs Now"
 msgstr ""
 
-#: admin/views/logs.php:67
-#: admin/views/logs.php:75
+#. translators: %d: number of log rows
+#: admin/views/logs.php:74
+#, php-format
+msgid "Permanently delete %d log entry?"
+msgid_plural "Permanently delete all %d log entries?"
+msgstr[0] ""
+msgstr[1] ""
+
+#: admin/views/logs.php:80
+msgid "This cannot be undone. Export them first if you may need them later."
+msgstr ""
+
+#: admin/views/logs.php:86
+msgid "Delete All Logs"
+msgstr ""
+
+#: admin/views/logs.php:87
+msgid "Cancel"
+msgstr ""
+
+#: admin/views/logs.php:97
 msgid "Search"
 msgstr ""
 
-#: admin/views/settings-general.php:23
+#: admin/views/settings-general.php:27
 msgid "Email"
 msgstr ""
 
-#: admin/views/settings-general.php:29
+#: admin/views/settings-general.php:33
 msgid "If you check this, <b>and logging is enabled</b>, an email will be sent on every error log on the admin's email account. If you're just starting out, it is recommended you uncheck this. Enable it based on your error volume to avoid flooding of your email inbox."
 msgstr ""
 
-#: admin/views/settings-general.php:39
+#: admin/views/settings-general.php:43
 msgid "Email Notification Cooldown"
 msgstr ""
 
-#: admin/views/settings-general.php:42
+#: admin/views/settings-general.php:46
 msgid "15 minutes"
 msgstr ""
 
-#: admin/views/settings-general.php:43
+#: admin/views/settings-general.php:47
 msgid "30 minutes"
 msgstr ""
 
-#: admin/views/settings-general.php:44
+#: admin/views/settings-general.php:48
 msgid "1 hour"
 msgstr ""
 
-#: admin/views/settings-general.php:45
+#: admin/views/settings-general.php:49
 msgid "6 hours"
 msgstr ""
 
-#: admin/views/settings-general.php:46
+#: admin/views/settings-general.php:50
 msgid "24 hours"
 msgstr ""
 
-#: admin/views/settings-general.php:51
+#: admin/views/settings-general.php:55
 msgid "Only applies when <b>Email</b> is enabled. After a notification email is sent, no further emails will be sent for the selected duration. This prevents inbox flooding during bot crawls or traffic spikes."
 msgstr ""
 
-#: admin/views/settings-general.php:61
+#: admin/views/settings-general.php:65
 msgid "Logging Status"
 msgstr ""
 
-#: admin/views/settings-general.php:65
+#: admin/views/settings-general.php:69
 msgid "Enabled"
 msgstr ""
 
-#: admin/views/settings-general.php:68
+#: admin/views/settings-general.php:72
 msgid "Disabled"
 msgstr ""
 
-#: admin/views/settings-general.php:74
+#: admin/views/settings-general.php:78
 msgid "If logging status is <b>Enabled</b>, the plugin will capture logs. If the logging status is <b>Disabled</b>, the plugin will stop capturing logs. Please note that your previous logs will <b>NOT</b> be deleted. You may do so from the <b>Logs</b> page."
 msgstr ""
 
-#: admin/views/settings-general.php:84
+#: admin/views/settings-general.php:88
 msgid "Log IP"
 msgstr ""
 
-#: admin/views/settings-general.php:90
+#: admin/views/settings-general.php:94
 msgid "By default, the IP address of the 404 user agent is captured. If you would like to disable this for privacy reasons, please uncheck this box. When no IP is recorded, it will appear as <b>N/A</b> in the Logs Table as well as the email."
 msgstr ""
 
-#: admin/views/settings-general.php:100
+#: admin/views/settings-general.php:104
 msgid "Redirect Code"
 msgstr ""
 
-#: admin/views/settings-general.php:113
+#: admin/views/settings-general.php:117
 msgid "When a 404 occurs and a redirect mode has been set, it will be performed using this status code."
 msgstr ""
 
-#: admin/views/settings-general.php:118
+#: admin/views/settings-general.php:122
 msgid "Max Log Count"
 msgstr ""
 
-#: admin/views/settings-general.php:124
+#: admin/views/settings-general.php:128
 msgid "Maximum number of log rows to keep. When the table exceeds this limit, the oldest rows are deleted automatically during the daily cleanup. Set to <b>0</b> to disable (no limit)."
 msgstr ""
 
-#: admin/views/settings-general.php:134
+#: admin/views/settings-general.php:138
 msgid "Max Log Age (days)"
 msgstr ""
 
-#: admin/views/settings-general.php:140
+#: admin/views/settings-general.php:144
 msgid "Delete log entries older than this many days during the daily cleanup. Set to <b>0</b> to disable (keep forever)."
 msgstr ""
 
-#: admin/views/settings-general.php:153
-#: admin/views/settings-global-redirect.php:90
+#: admin/views/settings-general.php:157
+#: admin/views/settings-global-redirect.php:94
 msgid "Save Changes"
 msgstr ""
 
-#: admin/views/settings-global-redirect.php:28
+#: admin/views/settings-global-redirect.php:32
 msgid "Mode"
 msgstr ""
 
-#: admin/views/settings-global-redirect.php:31
+#: admin/views/settings-global-redirect.php:35
 msgid "None"
 msgstr ""
 
-#: admin/views/settings-global-redirect.php:33
+#: admin/views/settings-global-redirect.php:37
 msgid "WordPress Page"
 msgstr ""
 
-#: admin/views/settings-global-redirect.php:36
+#: admin/views/settings-global-redirect.php:40
 msgid "URL"
 msgstr ""
 
-#: admin/views/settings-global-redirect.php:42
+#: admin/views/settings-global-redirect.php:46
 msgid "<b>WordPress Page:</b> Select any WordPress page as a redirect page."
 msgstr ""
 
-#: admin/views/settings-global-redirect.php:52
+#: admin/views/settings-global-redirect.php:56
 msgid "<b>URL:</b> Redirect chosen error requests to a specific URL"
 msgstr ""
 
-#: admin/views/settings-global-redirect.php:62
+#: admin/views/settings-global-redirect.php:66
 msgid "Select a Page"
 msgstr ""
 
-#: admin/views/settings-global-redirect.php:65
+#: admin/views/settings-global-redirect.php:69
 msgid "None (Default Error Page)"
 msgstr ""
 
-#: admin/views/settings-global-redirect.php:73
+#: admin/views/settings-global-redirect.php:77
 msgid "The Default error page will be replaced by the page you choose in this list."
 msgstr ""
 
-#: admin/views/settings-global-redirect.php:78
+#: admin/views/settings-global-redirect.php:82
 msgid "Enter a URL"
 msgstr ""
 
-#: admin/views/settings-global-redirect.php:82
+#: admin/views/settings-global-redirect.php:86
 msgid "Enter a valid URL, for e.g. https://google.com"
 msgstr ""
 
-#: admin/views/settings-global-redirect.php:97
+#: admin/views/settings-global-redirect.php:101
 msgid "<b>Note: </b>To revert back to the default setting, please choose <b>None</b> from the list and <b>Save Changes</b>."
 msgstr ""
 
-#: admin/views/settings.php:17
+#: admin/views/settings.php:19
+msgid "Settings sections"
+msgstr ""
+
+#: admin/views/settings.php:23
 msgid "Redirect"
 msgstr ""
 
-#: admin/views/settings.php:20
+#: admin/views/settings.php:24
 msgid "General"
 msgstr ""

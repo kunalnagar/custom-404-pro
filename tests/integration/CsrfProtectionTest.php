@@ -272,7 +272,7 @@ class C404P_Integration_CsrfProtectionTest extends WP_UnitTestCase {
 	/**
 	 * The list table's bulk-logs nonce only opens the confirmation.
 	 *
-	 * Before 3.16.3 it was enough to empty the table, so Delete All took
+	 * Before 3.17.0 it was enough to empty the table, so Delete All took
 	 * effect the moment it was chosen in the bulk menu.
 	 */
 	public function test_delete_all_logs_needs_the_confirmation_nonce() {

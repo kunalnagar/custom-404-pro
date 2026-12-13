@@ -123,7 +123,7 @@ class Helpers {
 	 * get_sites() returns at most 100 sites unless told otherwise, so network
 	 * activation and uninstall used to skip every site after the hundredth.
 	 *
-	 * @since 3.16.3
+	 * @since 3.17.0
 	 * @return int[] Site IDs.
 	 */
 	public static function network_site_ids(): array {
@@ -144,7 +144,7 @@ class Helpers {
 	 * Hooked to wpmu_drop_tables, which core applies while switched to the site
 	 * being deleted, so $wpdb->prefix is that site's prefix.
 	 *
-	 * @since 3.16.3
+	 * @since 3.17.0
 	 * @param string[] $tables Tables core will drop.
 	 * @return string[]
 	 */
@@ -159,7 +159,7 @@ class Helpers {
 	/**
 	 * Generates an admin notice HTML string.
 	 *
-	 * @deprecated 3.16.3 Unused since notices became codes (see
+	 * @deprecated 3.17.0 Unused since notices became codes (see
 	 *             AdminClass::notice_message()). It also inserts both arguments
 	 *             unescaped. To be removed in 4.0.0.
 	 * @param string $type    Notice type (success, error, warning, info).
@@ -167,7 +167,7 @@ class Helpers {
 	 * @return string HTML for the notice.
 	 */
 	public function admin_notice( $type, $message ) {
-		_deprecated_function( __METHOD__, '3.16.3', 'wp_admin_notice()' );
+		_deprecated_function( __METHOD__, '3.17.0', 'wp_admin_notice()' );
 		$html  = '';
 		$html .= '<div class="notice notice-' . $type . '">';
 		$html .= '   <p>' . $message . '</p>';
@@ -190,12 +190,12 @@ class Helpers {
 	/**
 	 * Returns the count of legacy log posts.
 	 *
-	 * @deprecated 3.16.3 Logs have not been stored as c4p_log posts since 3.0,
+	 * @deprecated 3.17.0 Logs have not been stored as c4p_log posts since 3.0,
 	 *             and nothing calls this. To be removed in 4.0.0.
 	 * @return int Number of old log posts.
 	 */
 	public function get_old_logs_count() {
-		_deprecated_function( __METHOD__, '3.16.3' );
+		_deprecated_function( __METHOD__, '3.17.0' );
 		global $wpdb;
 		$query  = $wpdb->prepare( "SELECT COUNT(*) FROM {$wpdb->prefix}posts WHERE post_type = %s", 'c4p_log' ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
 		$result = $wpdb->get_var( $query ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared
@@ -205,12 +205,12 @@ class Helpers {
 	/**
 	 * Deletes legacy log posts by ID.
 	 *
-	 * @deprecated 3.16.3 Logs have not been stored as c4p_log posts since 3.0,
+	 * @deprecated 3.17.0 Logs have not been stored as c4p_log posts since 3.0,
 	 *             and nothing calls this. To be removed in 4.0.0.
 	 * @param array $log_ids Array of post IDs to delete.
 	 */
 	public function delete_old_logs( $log_ids ) {
-		_deprecated_function( __METHOD__, '3.16.3', 'wp_delete_post()' );
+		_deprecated_function( __METHOD__, '3.17.0', 'wp_delete_post()' );
 		foreach ( $log_ids as $id ) {
 			wp_delete_post( $id, true );
 		}
@@ -435,7 +435,7 @@ class Helpers {
 	 * prune does, every later batch shifted forward past rows that still
 	 * existed.
 	 *
-	 * @since 3.16.3
+	 * @since 3.17.0
 	 * @param resource $handle     Open stream to write to.
 	 * @param int      $batch_size Rows read per query.
 	 * @return int Number of log rows written.

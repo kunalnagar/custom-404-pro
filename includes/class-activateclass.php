@@ -42,11 +42,11 @@ class ActivateClass {
 	 * break activation via WP-CLI or automated deployment pipelines.
 	 *
 	 * On Multisite only a network activation sets up every site. Activating
-	 * on one site sets up that site alone; before 3.16.3 it created tables and
+	 * on one site sets up that site alone; before 3.17.0 it created tables and
 	 * settings on every site in the network.
 	 *
 	 * @since 3.12.9
-	 * @since 3.16.3 Added $network_wide; covers networks of more than 100 sites.
+	 * @since 3.17.0 Added $network_wide; covers networks of more than 100 sites.
 	 * @param bool $network_wide Whether the plugin is being network-activated.
 	 */
 	public static function activate( bool $network_wide = false ) {
