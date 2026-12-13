@@ -5,6 +5,10 @@
  * @package Custom_404_Pro
  */
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 /**
  * Activation class.
  */

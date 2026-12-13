@@ -5,6 +5,10 @@
  * @package Custom_404_Pro
  */
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 $logs_table  = new LogsClass();
 $logs_table->prepare_items();
 

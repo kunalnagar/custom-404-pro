@@ -67,6 +67,28 @@ jobs:
       - name: Run PHPUnit
         run: composer test
 
+  plugin-check:
+    name: Plugin Check
+    runs-on: ubuntu-latest
+    # Reads the repository; the action reports results as annotations only.
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # Check exactly what ships: the same rsync with .distignore that the
+      # release workflow's deploy action runs into SVN trunk. The directory
+      # name is the slug Plugin Check reports against.
+      - name: Build the release package
+        run: |
+          mkdir -p "$RUNNER_TEMP/custom-404-pro"
+          rsync -rc --exclude-from=.distignore ./ "$RUNNER_TEMP/custom-404-pro/"
+      - name: Run Plugin Check
+        uses: WordPress/plugin-check-action@10857da14b6c2246d15402b3e69f777edcf8c12e # v1.1.9
+        with:
+          build-dir: ${{ runner.temp }}/custom-404-pro
+
   validate-translations:
     name: Validate Translation Files
     runs-on: ubuntu-latest

@@ -5,6 +5,10 @@
  * @package Custom_404_Pro
  */
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 $helpers            = Helpers::singleton();
 $options            = $helpers->get_settings();
 $wp_pages           = get_pages( array( 'post_status' => 'publish' ) );

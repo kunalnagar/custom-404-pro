@@ -5,6 +5,10 @@
  * @package Custom_404_Pro
  */
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 $helpers             = Helpers::singleton();
 $options             = $helpers->get_settings();
 $send_email          = $options['send_email'] ?? false;

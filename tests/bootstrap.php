@@ -21,6 +21,10 @@ $GLOBALS['_test_redirect_url']            = null;
 $GLOBALS['_test_redirect_status']         = null;
 
 // WordPress time constants.
+// Plugin files exit when loaded outside WordPress, detected by ABSPATH.
+if ( ! defined( 'ABSPATH' ) ) {
+	define( 'ABSPATH', sys_get_temp_dir() . '/c4p-unit-tests-abspath/' );
+}
 if ( ! defined( 'MINUTE_IN_SECONDS' ) ) {
 	define( 'MINUTE_IN_SECONDS', 60 );
 }
