@@ -104,15 +104,21 @@ class C404P_Integration_AboutPageTest extends WP_UnitTestCase {
 	 * Every label belongs to a form control; the page has no form, so it has no labels.
 	 */
 	public function test_labels_belong_to_a_control() {
-		$xpath = $this->render_dom();
+		$xpath   = $this->render_dom();
+		$orphans = array();
 
+		// Collected first and asserted once: an assertion inside the loop made
+		// no assertion at all on a page with no labels, and PHPUnit flagged
+		// the test as risky while it passed.
 		foreach ( $xpath->query( '//label' ) as $label ) {
-			$for = $label->getAttribute( 'for' );
-			$this->assertTrue(
-				( '' !== $for && $xpath->query( '//*[@id="' . $for . '"]' )->length > 0 ) || $xpath->query( './/input|.//select|.//textarea', $label )->length > 0,
-				'Label "' . trim( $label->textContent ) . '" is not attached to any control.'
-			);
+			$for      = $label->getAttribute( 'for' );
+			$attached = ( '' !== $for && $xpath->query( '//*[@id="' . $for . '"]' )->length > 0 ) || $xpath->query( './/input|.//select|.//textarea', $label )->length > 0;
+			if ( ! $attached ) {
+				$orphans[] = trim( $label->textContent );
+			}
 		}
+
+		$this->assertSame( array(), $orphans, 'Labels attached to no control.' );
 	}
 
 	/**

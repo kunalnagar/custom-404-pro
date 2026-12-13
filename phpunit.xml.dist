@@ -5,6 +5,7 @@
     bootstrap="tests/bootstrap.php"
     colors="true"
     convertDeprecationsToExceptions="true"
+    failOnRisky="true"
 >
     <testsuites>
         <testsuite name="Custom 404 Pro">
