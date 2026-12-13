@@ -7,6 +7,12 @@
 #           release anything.
 # Secrets:  SVN_USERNAME, SVN_PASSWORD (WordPress.org committer credentials).
 #           GITHUB_TOKEN is provided automatically.
+# Approval: The job runs in the "wordpress-org" environment, which requires a
+#           maintainer to approve the run (Actions > the run > Review
+#           deployments) before any step executes, and only accepts runs from
+#           tags. Those rules live in Settings > Environments, not in this file;
+#           if the environment is deleted, GitHub recreates it unprotected the
+#           next time this job runs.
 #
 # Every third-party action is pinned to a full commit SHA, with the version it
 # corresponds to in a trailing comment. Tags and branches are mutable: whoever
@@ -26,6 +32,11 @@ jobs:
   tag:
     name: New release
     runs-on: ubuntu-latest
+    # Pauses for a maintainer's approval before deploying: publishing a release
+    # alone no longer pushes to WordPress.org. See "Approval" above.
+    environment:
+      name: wordpress-org
+      url: https://wordpress.org/plugins/custom-404-pro/
     # Least privilege. The repository default token can write to everything;
     # the only GitHub write this job makes is attaching the zip to the release.
     permissions:

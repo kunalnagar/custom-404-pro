@@ -112,4 +112,24 @@ class ReleaseWorkflowTest extends TestCase {
 		$this->assertMatchesRegularExpression( '/^\s*GH_TOKEN:\s*\$\{\{\s*secrets\.GITHUB_TOKEN\s*\}\}\s*$/m', $upload );
 		$this->assertMatchesRegularExpression( '/gh release upload "\$RELEASE_TAG" "\$ZIP_PATH"/', $upload );
 	}
+
+	/**
+	 * The deploy job runs in the protected wordpress-org environment.
+	 *
+	 * The environment's required reviewer is what makes a person approve each
+	 * WordPress.org deploy; without this key the job runs the moment a release
+	 * is published. The key must sit at job level: a mis-indented copy would be
+	 * invalid or ignored.
+	 */
+	public function test_job_runs_in_the_wordpress_org_environment() {
+		$this->assertSame( 1, preg_match( '/^(\s+)runs-on:/m', $this->workflow, $job ), 'release.yml has no runs-on key to locate the job.' );
+		$indent = preg_quote( $job[1], '/' );
+
+		// Either "environment: wordpress-org" or a mapping with "name: wordpress-org".
+		$matched = preg_match( '/^' . $indent . 'environment:[ \t]*([\w-]*)[ \t]*\n(?:(?:' . $indent . '[ \t]+.*\n)*?' . $indent . '[ \t]+name:[ \t]*([\w-]+))?/m', $this->workflow, $matches );
+		$this->assertSame( 1, $matched, 'The release job must declare a job-level environment.' );
+		$name = '' !== $matches[1] ? $matches[1] : ( $matches[2] ?? '' );
+		$this->assertSame( 'wordpress-org', $name, 'The release job must run in the wordpress-org environment, which carries the approval rule.' );
+		$this->assertSame( 1, preg_match_all( '/^\s*environment:/m', $this->workflow ), 'release.yml must declare exactly one environment.' );
+	}
 }
