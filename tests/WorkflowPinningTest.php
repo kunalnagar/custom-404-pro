@@ -8,6 +8,10 @@
  * credentials in its environment, so it must only run code reviewed at a
  * fixed commit. Every workflow in .github/workflows is checked.
  *
+ * Also checked across workflows: one action is pinned to one commit
+ * everywhere, and no checkout leaves the job token in the git config, where
+ * any later step (composer scripts, test installers) could read it.
+ *
  * @package Custom_404_Pro
  */
 
@@ -134,5 +138,88 @@ class WorkflowPinningTest extends TestCase {
 				"{$workflow}:{$line_number} must end with a '# <version>' comment naming the release the SHA corresponds to."
 			);
 		}
+	}
+
+	/**
+	 * Each action is pinned to the same commit in every workflow.
+	 *
+	 * Otherwise an upgrade can land in one workflow and leave another on an
+	 * old release, as happened with actions/checkout (v7 in release.yml,
+	 * v4 in ci.yml and integration.yml).
+	 */
+	public function test_each_action_is_pinned_to_one_commit_across_workflows() {
+		$pins = array();
+		foreach ( self::workflow_files() as $workflow ) {
+			foreach ( $this->uses_lines( $workflow ) as $line_number => $line ) {
+				if ( preg_match( '/uses:\s*[\'"]?([\w.-]+\/[\w.\/-]+)@([0-9a-f]{40})/', $line, $m ) ) {
+					$pins[ $m[1] ][ $m[2] ][] = "{$workflow}:{$line_number}";
+				}
+			}
+		}
+
+		$this->assertArrayHasKey( 'actions/checkout', $pins, 'No pinned actions/checkout found; the comparison would pass vacuously.' );
+
+		foreach ( $pins as $action => $shas ) {
+			$where = array();
+			foreach ( $shas as $sha => $locations ) {
+				$where[] = $sha . ' at ' . implode( ', ', $locations );
+			}
+			$this->assertCount( 1, $shas, "{$action} is pinned to different commits: " . implode( '; ', $where ) );
+		}
+	}
+
+	/**
+	 * Every actions/checkout step sets persist-credentials: false.
+	 *
+	 * None of these workflows pushes with git, so the token checkout would
+	 * otherwise store has no use and only widens what a compromised step
+	 * could reach.
+	 */
+	public function test_every_checkout_does_not_persist_credentials() {
+		$checked = 0;
+		foreach ( self::workflow_files() as $workflow ) {
+			$lines = file( dirname( __DIR__ ) . '/.github/workflows/' . $workflow );
+			foreach ( $this->uses_lines( $workflow ) as $line_number => $line ) {
+				if ( false === strpos( $line, 'actions/checkout@' ) ) {
+					continue;
+				}
+				++$checked;
+				$this->assertMatchesRegularExpression(
+					'/^\s*persist-credentials:\s*false\s*$/m',
+					$this->step_block( $lines, $line_number - 1 ),
+					"{$workflow}:{$line_number} checks out without persist-credentials: false."
+				);
+			}
+		}
+		$this->assertGreaterThan( 0, $checked, 'No checkout steps found; the check would pass vacuously.' );
+	}
+
+	/**
+	 * Returns the text of the workflow step containing a given line.
+	 *
+	 * The step starts at the nearest "- " list item at or above the line and
+	 * runs until the next line indented no deeper than that item.
+	 *
+	 * @param string[] $lines Workflow lines.
+	 * @param int      $index Zero-based index of a line inside the step.
+	 * @return string
+	 */
+	private function step_block( array $lines, int $index ): string {
+		$start = $index;
+		while ( $start > 0 && ! preg_match( '/^(\s*)-\s/', $lines[ $start ] ) ) {
+			--$start;
+		}
+		preg_match( '/^(\s*)-\s/', $lines[ $start ], $m );
+		$indent = strlen( $m[1] );
+
+		$block = $lines[ $start ];
+		$count = count( $lines );
+		for ( $i = $start + 1; $i < $count; $i++ ) {
+			if ( '' !== trim( $lines[ $i ] ) && strlen( $lines[ $i ] ) - strlen( ltrim( $lines[ $i ] ) ) <= $indent ) {
+				break;
+			}
+			$block .= $lines[ $i ];
+		}
+		return $block;
 	}
 }
