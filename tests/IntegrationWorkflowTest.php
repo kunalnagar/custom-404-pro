@@ -43,4 +43,22 @@ class IntegrationWorkflowTest extends TestCase {
 			$this->workflow()
 		);
 	}
+
+	/**
+	 * The oldest WordPress the matrix tests is the plugin's declared minimum.
+	 *
+	 * "Requires at least" promises the plugin works on that release. If it is
+	 * lower than the oldest version CI runs, nothing checks the promise; if it
+	 * is higher, CI spends a job on a release no user can install it on.
+	 */
+	public function test_oldest_tested_wordpress_is_the_declared_minimum() {
+		$header = file_get_contents( dirname( __DIR__ ) . '/custom-404-pro.php' );
+		$this->assertSame( 1, preg_match( '/^\s*\*\s*Requires at least:\s*([\d.]+)\s*$/m', $header, $declared ), 'Could not read Requires at least from the plugin header.' );
+
+		preg_match_all( "/^\s+wp:\s*'(\d+(?:\.\d+)+)'\s*$/m", $this->workflow(), $tested );
+		$this->assertNotEmpty( $tested[1], 'The matrix pins no numbered WordPress version.' );
+
+		usort( $tested[1], 'version_compare' );
+		$this->assertSame( $declared[1], $tested[1][0], 'The oldest WordPress in integration.yml must equal "Requires at least".' );
+	}
 }

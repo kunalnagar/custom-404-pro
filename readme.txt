@@ -2,7 +2,7 @@
 Contributors: kunalnagar
 Donate link: https://www.paypal.me/kunalnagar88/10
 Tags: 404, redirect, custom 404, error page, logging
-Requires at least: 5.0
+Requires at least: 6.4
 Tested up to: 7.2
 Stable tag: 3.16.2
 Requires PHP: 7.4
