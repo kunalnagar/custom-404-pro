@@ -1,3 +1,13 @@
+# CI
+#
+# What:     PHP syntax on the oldest and a current PHP, PHPCS (WordPress coding
+#           standards, PHPCompatibility, text domain, nonces), the unit suite
+#           across every supported PHP version, Plugin Check on the release
+#           package, and translation file validation.
+# Triggers: Every pull request, and pushes to master.
+# Secrets:  None. Every job's token is read-only (permissions: contents: read);
+#           WorkflowPermissionsTest fails the build if a job drops that.
+
 name: CI
 
 on:
@@ -11,6 +21,8 @@ jobs:
   lint-syntax:
     name: PHP Syntax Lint (PHP ${{ matrix.php }})
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
     strategy:
       matrix:
         # 7.4 is the floor declared in "Requires PHP": its parser rejects any
@@ -31,6 +43,8 @@ jobs:
   phpcs:
     name: PHPCS + Compatibility
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -48,6 +62,8 @@ jobs:
   phpunit:
     name: PHPUnit (PHP ${{ matrix.php }})
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
     strategy:
       matrix:
         # 7.4 is the floor declared in the plugin header; 8.6 is the newest
@@ -92,6 +108,8 @@ jobs:
   validate-translations:
     name: Validate Translation Files
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
