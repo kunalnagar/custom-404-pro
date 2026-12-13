@@ -3,8 +3,8 @@ Contributors: kunalnagar
 Donate link: https://www.paypal.me/kunalnagar88/10
 Tags: 404, redirect, custom 404, error page, logging
 Requires at least: 5.0
-Tested up to: 7.1
-Stable tag: 3.16.0
+Tested up to: 7.2
+Stable tag: 3.16.1
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -89,6 +89,9 @@ Adds an index to the 404 logs table and widens its ID column. The change is appl
 Confirms compatibility with WordPress 7.1. The declared minimum WordPress version has been corrected from 3.0.1 to 5.0 to match what the plugin actually supports.
 
 == Changelog ==
+
+= 3.16.1 =
+* Confirm compatibility with WordPress 7.2 and PHP 8.6. No functional changes: none of the 7.2 changes to media handling, editor components, the REST API, admin menu icons or jQuery affect this plugin.
 
 = 3.16.0 =
 * Add an index on the logs table `created` column. The retention policy added in 3.14.0 both sorts and filters on that column, so until now every daily cleanup ran a full table scan.

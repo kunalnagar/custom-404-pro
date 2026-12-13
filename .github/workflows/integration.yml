@@ -39,10 +39,15 @@ jobs:
           # The release readme.txt declares as "Tested up to". Pinned explicitly
           # so this coverage survives 'latest' moving on to the next release.
           - php: '8.1'
-            wp: '7.1'
+            wp: '7.2'
+          # One major release back.
           - php: '8.3'
-            wp: 'latest'
+            wp: '7.1'
           - php: '8.4'
+            wp: 'latest'
+          # PHP 8.6 only against WordPress 7.2 or later: the core test library's
+          # PHP 8.6 fix (Trac #66512) was not backported to earlier branches.
+          - php: '8.6'
             wp: 'latest'
           # Trunk. Allowed to fail: it tracks unreleased core changes.
           - php: '8.3'

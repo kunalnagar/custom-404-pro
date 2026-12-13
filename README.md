@@ -175,6 +175,9 @@ Like the plugin? [Buy me a coffee via PayPal](https://www.paypal.me/kunalnagar/1
 
 See [WordPress.org changelog](https://wordpress.org/plugins/custom-404-pro/changelog/) for the full history.
 
+### 3.16.1
+- Confirm compatibility with WordPress 7.2 and PHP 8.6.
+
 ### 3.16.0
 - Add an index on the logs table `created` column, used by the retention policy added in 3.14.0.
 - Widen the logs table `id` column to `bigint`; the previous `mediumint` silently stopped accepting rows at 8,388,607 entries.

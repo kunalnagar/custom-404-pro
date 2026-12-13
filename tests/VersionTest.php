@@ -148,8 +148,8 @@ class VersionTest extends TestCase {
 	 * WordPress.org shows a compatibility warning once this falls more than
 	 * three major releases behind current core.
 	 */
-	public function test_readme_is_tested_up_to_wordpress_7_1() {
+	public function test_readme_is_tested_up_to_wordpress_7_2() {
 		$tested = $this->capture( '/^Tested up to:\s*(.+)$/m', $this->readme, 'the Tested up to value' );
-		$this->assertSame( '7.1', $tested, 'readme.txt must declare compatibility with WordPress 7.1.' );
+		$this->assertSame( '7.2', $tested, 'readme.txt must declare compatibility with WordPress 7.2.' );
 	}
 }
