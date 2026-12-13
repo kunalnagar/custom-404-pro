@@ -463,6 +463,33 @@ class AdminClass {
 	}
 
 	/**
+	 * Suggests privacy policy text describing what the plugin records.
+	 *
+	 * Shown to administrators under Settings > Privacy > Policy Guide, where
+	 * WordPress collects each plugin's suggestions for the site's policy.
+	 * The 404 log holds IP addresses, user agents and referrers, which are
+	 * personal data in many jurisdictions. The logs are not tied to a user
+	 * account or email address, so WordPress's export and erase tools, which
+	 * look people up by email, cannot find them; the text says so.
+	 *
+	 * @since 3.16.3
+	 */
+	public function add_privacy_policy_content() {
+		if ( ! function_exists( 'wp_add_privacy_policy_content' ) ) {
+			return;
+		}
+
+		// Core's layout: guidance for the administrator in the tutorial class,
+		// then the text they can copy into their policy.
+		$content  = '<p class="privacy-policy-tutorial">' . esc_html__( 'The 404 log is not linked to user accounts or email addresses, so WordPress\'s personal data export and erasure tools cannot find it. To remove someone\'s entries, search the log for their IP address and delete the results.', 'custom-404-pro' ) . '</p>';
+		$content .= '<strong class="privacy-policy-tutorial">' . esc_html__( 'Suggested text:', 'custom-404-pro' ) . ' </strong>';
+		$content .= '<p>' . esc_html__( 'When you request a page on this site that does not exist, we may record the request so that broken links can be found and fixed. The record holds the address you requested, the page that linked to it, your browser\'s user agent string, the time, and your IP address.', 'custom-404-pro' ) . '</p>';
+		$content .= '<p>' . esc_html__( 'These records are stored in this site\'s database, are not shared with third parties, and are deleted after the retention period the site has set, or by an administrator. The site administrator may also receive them by email.', 'custom-404-pro' ) . '</p>';
+
+		wp_add_privacy_policy_content( __( 'Custom 404 Pro', 'custom-404-pro' ), $content );
+	}
+
+	/**
 	 * Returns the visitor's IP address for the log and notification email.
 	 *
 	 * Taken from REMOTE_ADDR, the address the connection came from. Before

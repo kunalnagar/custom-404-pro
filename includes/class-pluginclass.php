@@ -131,6 +131,7 @@ class PluginClass {
 		add_action( 'admin_enqueue_scripts', array( $this->plugin_admin, 'enqueue_scripts' ) );
 		add_action( 'admin_enqueue_scripts', array( $this->plugin_admin, 'enqueue_styles' ) );
 		add_action( 'admin_init', array( $this->plugin_admin, 'custom_404_pro_admin_init' ) );
+		add_action( 'admin_init', array( $this->plugin_admin, 'add_privacy_policy_content' ) );
 		add_action( 'template_redirect', array( $this->plugin_admin, 'custom_404_pro_redirect' ) );
 		add_action( 'admin_notices', array( $this->plugin_admin, 'custom_404_pro_notices' ) );
 		add_filter( 'removable_query_args', array( $this->plugin_admin, 'removable_query_args' ) );

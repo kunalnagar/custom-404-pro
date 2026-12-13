@@ -66,6 +66,8 @@ Some users have reported a conflict with the Divi theme. Try switching to a defa
 
 Yes. Go to **Settings → General** and uncheck **Log IP**. All future log entries will record `N/A` instead of the visitor's IP address. Existing entries are not modified.
 
+The plugin also suggests text for your privacy policy, describing what the 404 log records and how long it is kept. Find it under **Settings → Privacy → Policy Guide**.
+
 = The logged IP is my proxy's or CDN's address, not the visitor's =
 
 The plugin records the address the connection came from (`REMOTE_ADDR`). It does not trust the `X-Forwarded-For` or `Client-IP` headers, because any visitor can send them with any value. Most hosts and Cloudflare setups already restore the visitor's address on the server. If yours doesn't, add a filter that reads the header your proxy sets, but only if every request passes through that proxy:
