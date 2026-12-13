@@ -31,6 +31,8 @@ class PhpcsCanaryTest extends TestCase {
 		'WordPress.DB.PreparedSQL.InterpolatedNotPrepared',
 		'Squiz.PHP.Eval.Discouraged',
 		'WordPress.PHP.RestrictedPHPFunctions.create_function_create_function',
+		'WordPress.Security.NonceVerification.Missing',
+		'WordPress.Security.NonceVerification.Recommended',
 	);
 
 	/**
@@ -115,7 +117,7 @@ class PhpcsCanaryTest extends TestCase {
 		}
 
 		foreach ( self::EXPECTED_SNIFFS as $sniff ) {
-			$this->assertContains( $sniff, $sources, "Lint no longer reports {$sniff}. A dependency change has weakened the PHPCS gate." );
+			$this->assertContains( $sniff, $sources, "Lint no longer reports {$sniff}. A dependency upgrade or a .phpcs.xml change has weakened the PHPCS gate." );
 		}
 	}
 }

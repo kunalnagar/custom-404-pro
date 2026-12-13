@@ -37,17 +37,28 @@
         -->
         <exclude name="WordPress.DB.PreparedSQL.NotPrepared"/>
         <exclude name="WordPress.DB.PreparedSQLPlaceholders"/>
-        <!--
-            WP_List_Table uses standard GET parameters (orderby, order, s) for sorting
-            and search without nonces — this is the established WordPress list table pattern.
-        -->
-        <exclude name="WordPress.Security.NonceVerification"/>
     </rule>
     <rule ref="WordPress-Extra">
         <exclude name="Squiz.Commenting"/>
         <exclude name="WordPress.DB.DirectDatabaseQuery"/>
         <exclude name="WordPress.DB.PreparedSQL.NotPrepared"/>
         <exclude name="WordPress.DB.PreparedSQLPlaceholders"/>
-        <exclude name="WordPress.Security.NonceVerification"/>
+    </rule>
+
+    <!--
+        Nonce verification is enforced for every superglobal read, $_GET and
+        $_REQUEST included. WPCS reports those as a warning (.Recommended), and
+        warning-severity=0 above discards warnings, so without this a state-changing
+        action read from $_REQUEST could lose its nonce check unnoticed. Every log
+        action (delete, delete-all, prune, export) is read from $_REQUEST.
+
+        Genuinely read-only parameters (list-table sort and search, the current
+        admin page, the settings tab, admin notice text) are suppressed line by
+        line with phpcs:ignore, never for the whole codebase. Reads that happen
+        after wp_verify_nonce()/check_admin_referer() in the same function carry
+        no suppression, so removing that verification fails lint.
+    -->
+    <rule ref="WordPress.Security.NonceVerification.Recommended">
+        <type>error</type>
     </rule>
 </ruleset>
