@@ -184,6 +184,6 @@ class C404P_Integration_ExternalRedirectTest extends WP_UnitTestCase {
 		$this->save_redirect_settings( array( 'mode' => 'url', 'mode_url' => $url ) );
 
 		$this->assertSame( $before, $this->helpers->get_settings(), "Settings changed when saving '{$url}'." );
-		$this->assertStringContainsString( 'c4pmessageType=error', $this->redirects[0][0] ?? '', 'The admin should be told the URL was rejected.' );
+		$this->assertStringContainsString( 'c4p-notice=invalid-url', $this->redirects[0][0] ?? '', 'The admin should be told the URL was rejected.' );
 	}
 }

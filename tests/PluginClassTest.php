@@ -99,4 +99,20 @@ class PluginClassTest extends TestCase {
 			'wpmu_drop_tables must be hooked to Helpers::add_site_tables'
 		);
 	}
+
+	/**
+	 * WordPress is told it may strip the notice parameters from the URL.
+	 */
+	public function test_notice_query_args_are_registered_as_removable() {
+		$GLOBALS['_test_filters'] = array();
+		new PluginClass();
+
+		$found = false;
+		foreach ( $GLOBALS['_test_filters']['removable_query_args'] ?? array() as $cb ) {
+			if ( is_array( $cb ) && $cb[0] instanceof AdminClass && 'removable_query_args' === $cb[1] ) {
+				$found = true;
+			}
+		}
+		$this->assertTrue( $found, 'removable_query_args must be hooked to AdminClass::removable_query_args' );
+	}
 }
