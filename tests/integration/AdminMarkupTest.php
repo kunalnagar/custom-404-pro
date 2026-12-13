@@ -264,4 +264,45 @@ class C404P_Integration_AdminMarkupTest extends WP_UnitTestCase {
 		$this->assertSame( 0, $xpath->query( '//table//img' )->length, 'A logged user agent must not become an element.' );
 		$this->assertContains( $payload, $this->column_text( $xpath, 'user_agent' ) );
 	}
+
+	/**
+	 * Log times are shown in the site's time zone and date format.
+	 *
+	 * Regression: the raw MySQL value was printed, in whatever zone the database
+	 * session used, so on a site set to India every time was 5.5 hours off.
+	 * The row is pinned to one moment, 2023-11-14 22:13:20 UTC, and rendered
+	 * under two MySQL session zones; the screen must not depend on either.
+	 *
+	 * @dataProvider mysql_session_zones
+	 *
+	 * @param string $session_zone MySQL time_zone for the connection.
+	 */
+	public function test_created_is_shown_in_the_sites_time_zone( string $session_zone ) {
+		global $wpdb;
+		update_option( 'timezone_string', 'Asia/Kolkata' );
+		update_option( 'date_format', 'Y-m-d' );
+		update_option( 'time_format', 'H:i' );
+
+		$previous_zone = $wpdb->get_var( 'SELECT @@session.time_zone' ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+		$wpdb->query( $wpdb->prepare( 'SET time_zone = %s', $session_zone ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+		$wpdb->query( 'UPDATE ' . $wpdb->prefix . 'custom_404_pro_logs SET created = FROM_UNIXTIME(1700000000)' ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared
+
+		$xpath = $this->render( 'page_logs', array( 'page' => 'c4p-main' ) );
+		$wpdb->query( $wpdb->prepare( 'SET time_zone = %s', $previous_zone ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+
+		$this->assertSame( array( '2023-11-15 03:43', '2023-11-15 03:43', '2023-11-15 03:43' ), $this->column_text( $xpath, 'created' ) );
+		$this->assertSame( '2023-11-14T22:13:20+00:00', $xpath->query( '//td[contains(@class, "column-created")]//time' )->item( 0 )->getAttribute( 'datetime' ) );
+	}
+
+	/**
+	 * MySQL session time zones to render under.
+	 *
+	 * @return array<string, array{0: string}>
+	 */
+	public function mysql_session_zones(): array {
+		return array(
+			'UTC'      => array( '+00:00' ),
+			'UTC+9:00' => array( '+09:00' ),
+		);
+	}
 }
