@@ -101,25 +101,100 @@ class AdminClass {
 	}
 
 	/**
-	 * Displays admin notices passed via query string.
+	 * Shows the notice a plugin redirect asked for.
+	 *
+	 * Redirects carry a short code (c4p-notice=saved), never the message text.
+	 * Before 3.16.3 the text itself travelled in the URL, so anyone could craft
+	 * a link that showed an administrator any message they liked, inside
+	 * wp-admin and styled as a genuine notice. Unknown codes show nothing, and
+	 * notices only appear on the plugin's own screens.
+	 *
+	 * @since 3.16.3 Reads a notice code instead of message text.
 	 */
 	public function custom_404_pro_notices() {
-		$message      = '';
-		$message_type = 'success';
-		$html         = '';
-		if ( current_user_can( 'manage_options' ) ) {
-			if ( array_key_exists( 'c4pmessage', $_REQUEST ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
-				$message = esc_html( urldecode( sanitize_text_field( wp_unslash( $_REQUEST['c4pmessage'] ) ) ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
-				if ( array_key_exists( 'c4pmessageType', $_REQUEST ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
-					$allowed_types  = array( 'success', 'error', 'warning', 'info' );
-					$requested_type = sanitize_text_field( wp_unslash( $_REQUEST['c4pmessageType'] ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
-					$message_type   = in_array( $requested_type, $allowed_types, true ) ? $requested_type : 'info';
-				}
-				$html .= '<div class="notice notice-' . $message_type . ' is-dismissible">';
-				$html .= '<p>' . $message . '</p>';
-				$html .= '</div>';
-				echo $html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- content is already escaped above
-			}
+		if ( ! current_user_can( 'manage_options' ) || ! isset( $_GET['c4p-notice'], $_GET['page'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- display only; the code selects one of a fixed set of messages.
+			return;
+		}
+		$page = sanitize_key( wp_unslash( $_GET['page'] ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		if ( 0 !== strpos( $page, 'c4p-' ) ) {
+			return;
+		}
+		$count  = isset( $_GET['c4p-count'] ) ? absint( wp_unslash( $_GET['c4p-count'] ) ) : 0; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		$notice = self::notice_message( sanitize_key( wp_unslash( $_GET['c4p-notice'] ) ), $count ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		if ( null === $notice ) {
+			return;
+		}
+		printf(
+			'<div class="notice notice-%1$s is-dismissible"><p>%2$s</p></div>',
+			esc_attr( $notice[0] ),
+			esc_html( $notice[1] )
+		);
+	}
+
+	/**
+	 * Returns the notice type and message for a notice code.
+	 *
+	 * @since 3.16.3
+	 * @param string $code  Notice code.
+	 * @param int    $count Number the message reports, where it has one.
+	 * @return array{0: string, 1: string}|null Notice type and message, or null for an unknown code.
+	 */
+	public static function notice_message( string $code, int $count = 0 ): ?array {
+		switch ( $code ) {
+			case 'saved':
+				return array( 'success', __( 'Saved!', 'custom-404-pro' ) );
+			case 'invalid-url':
+				return array( 'error', __( 'Please enter a valid URL starting with http:// or https://.', 'custom-404-pro' ) );
+			case 'logs-deleted':
+				return array( 'success', __( 'Log(s) successfully deleted!', 'custom-404-pro' ) );
+			case 'logs-none-selected':
+				return array( 'warning', __( 'Please select a few logs to delete and try again.', 'custom-404-pro' ) );
+			case 'logs-all-deleted':
+				return array( 'success', __( 'All Logs successfully deleted!', 'custom-404-pro' ) );
+			case 'logs-pruned':
+				return array(
+					'success',
+					sprintf(
+						/* translators: %d: number of log rows pruned */
+						_n( 'Pruned %d log row.', 'Pruned %d log rows.', $count, 'custom-404-pro' ),
+						$count
+					),
+				);
+		}
+		return null;
+	}
+
+	/**
+	 * Lets WordPress strip the notice parameters from the address bar once shown.
+	 *
+	 * Without this, reloading the page or bookmarking it repeats the notice.
+	 *
+	 * @since 3.16.3
+	 * @param string[] $args Query args core removes.
+	 * @return string[]
+	 */
+	public function removable_query_args( $args ): array {
+		$args   = (array) $args;
+		$args[] = 'c4p-notice';
+		$args[] = 'c4p-count';
+		return $args;
+	}
+
+	/**
+	 * Redirects to a plugin screen with a notice, then exits.
+	 *
+	 * @since 3.16.3
+	 * @param string $page   Admin page slug.
+	 * @param string $notice Notice code, see notice_message().
+	 * @param array  $args   Extra query args, such as tab or c4p-count.
+	 */
+	private function redirect_with_notice( string $page, string $notice, array $args = array() ) {
+		$url = add_query_arg(
+			array_merge( array( 'page' => $page ), $args, array( 'c4p-notice' => $notice ) ),
+			admin_url( 'admin.php' )
+		);
+		if ( wp_safe_redirect( $url ) ) {
+			exit;
 		}
 	}
 
@@ -132,17 +207,11 @@ class AdminClass {
 			$page = isset( $_POST['mode_page'] ) ? sanitize_text_field( wp_unslash( $_POST['mode_page'] ) ) : '';
 			$url  = isset( $_POST['mode_url'] ) ? self::sanitize_redirect_url( wp_unslash( $_POST['mode_url'] ) ) : ''; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- sanitize_redirect_url() runs esc_url_raw().
 			if ( 'url' === $mode && '' === $url ) {
-				$message = rawurlencode( __( 'Please enter a valid URL starting with http:// or https://.', 'custom-404-pro' ) );
-				if ( wp_safe_redirect( admin_url( 'admin.php?page=c4p-settings&tab=global-redirect&c4pmessage=' . $message . '&c4pmessageType=error' ) ) ) {
-					exit;
-				}
+				$this->redirect_with_notice( 'c4p-settings', 'invalid-url', array( 'tab' => 'global-redirect' ) );
 				return;
 			}
 			self::update_mode( $mode, $page, $url );
-			$message = rawurlencode( __( 'Saved!', 'custom-404-pro' ) );
-			if ( wp_safe_redirect( admin_url( 'admin.php?page=c4p-settings&tab=global-redirect&c4pmessage=' . $message . '&c4pmessageType=success' ) ) ) {
-				exit;
-			}
+			$this->redirect_with_notice( 'c4p-settings', 'saved', array( 'tab' => 'global-redirect' ) );
 		}
 	}
 
@@ -173,10 +242,7 @@ class AdminClass {
 					'log_retention_days'  => $log_retention_days,
 				)
 			);
-			$message = rawurlencode( __( 'Saved!', 'custom-404-pro' ) );
-			if ( wp_safe_redirect( admin_url( 'admin.php?page=c4p-settings&tab=general&c4pmessage=' . $message . '&c4pmessageType=success' ) ) ) {
-				exit;
-			}
+			$this->redirect_with_notice( 'c4p-settings', 'saved', array( 'tab' => 'general' ) );
 		}
 	}
 
@@ -197,36 +263,18 @@ class AdminClass {
 					if ( array_key_exists( 'path', $_REQUEST ) ) {
 						$path = is_array( $_REQUEST['path'] ) ? array_map( 'absint', $_REQUEST['path'] ) : absint( $_REQUEST['path'] );
 						$this->helpers->delete_logs( $path );
-						$message = rawurlencode( __( 'Log(s) successfully deleted!', 'custom-404-pro' ) );
-						if ( wp_safe_redirect( admin_url( 'admin.php?page=c4p-main&c4pmessage=' . $message . '&c4pmessageType=success' ) ) ) {
-							exit;
-						}
+						$this->redirect_with_notice( 'c4p-main', 'logs-deleted' );
 					} else {
-						$message = rawurlencode( __( 'Please select a few logs to delete and try again.', 'custom-404-pro' ) );
-						if ( wp_safe_redirect( admin_url( 'admin.php?page=c4p-main&c4pmessage=' . $message . '&c4pmessageType=warning' ) ) ) {
-							exit;
-						}
+						$this->redirect_with_notice( 'c4p-main', 'logs-none-selected' );
 					}
 				} elseif ( 'c4p-logs--delete-all' === $action && wp_verify_nonce( $nonce, 'bulk-logs' ) ) {
 					$this->helpers->delete_logs( 'all' );
-					$message = rawurlencode( __( 'All Logs successfully deleted!', 'custom-404-pro' ) );
-					if ( wp_safe_redirect( admin_url( 'admin.php?page=c4p-main&c4pmessage=' . $message . '&c4pmessageType=success' ) ) ) {
-						exit;
-					}
+					$this->redirect_with_notice( 'c4p-main', 'logs-all-deleted' );
 				} elseif ( 'c4p-logs--export-csv' === $action && wp_verify_nonce( $nonce, 'bulk-logs' ) ) {
 					$this->helpers->export_logs_csv();
 				} elseif ( 'c4p-logs--prune' === $action && wp_verify_nonce( $nonce, 'c4p-logs--prune' ) ) {
 					$deleted = $this->helpers->prune_logs();
-					$message = rawurlencode(
-						sprintf(
-							/* translators: %d: number of log rows pruned */
-							_n( 'Pruned %d log row.', 'Pruned %d log rows.', $deleted, 'custom-404-pro' ),
-							$deleted
-						)
-					);
-					if ( wp_safe_redirect( admin_url( 'admin.php?page=c4p-main&c4pmessage=' . $message . '&c4pmessageType=success' ) ) ) {
-						exit;
-					}
+					$this->redirect_with_notice( 'c4p-main', 'logs-pruned', array( 'c4p-count' => $deleted ) );
 				}
 			}
 		}

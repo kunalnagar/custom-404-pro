@@ -129,6 +129,7 @@ class PluginClass {
 		add_action( 'admin_init', array( $this->plugin_admin, 'custom_404_pro_admin_init' ) );
 		add_action( 'template_redirect', array( $this->plugin_admin, 'custom_404_pro_redirect' ) );
 		add_action( 'admin_notices', array( $this->plugin_admin, 'custom_404_pro_notices' ) );
+		add_filter( 'removable_query_args', array( $this->plugin_admin, 'removable_query_args' ) );
 		add_action( 'admin_post_form-settings-global-redirect', array( $this->plugin_admin, 'form_settings_global_redirect' ) );
 		add_action( 'admin_post_form-settings-general', array( $this->plugin_admin, 'form_settings_general' ) );
 		add_action( 'custom_404_pro_prune_logs', array( $this->plugin_admin, 'run_scheduled_log_prune' ) );
