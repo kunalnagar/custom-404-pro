@@ -1,0 +1,41 @@
+# Files excluded from the WordPress.org release.
+#
+# The deploy action (10up/action-wordpress-plugin-deploy in release.yml) rsyncs
+# the repository into SVN trunk with --exclude-from=.distignore and
+# --delete-excluded, so anything listed here is also removed from trunk if an
+# earlier release shipped it. Only what the plugin needs at runtime should ship.
+# DistignoreTest builds the release the same way and checks the result.
+#
+# Patterns follow rsync rules: a leading "/" anchors to the repository root.
+
+# Plugin directory assets (banner, icon, screenshots). The deploy action
+# publishes these to SVN /assets separately; they do not belong in the plugin.
+/.wordpress-org
+
+# Version control and CI.
+/.git
+/.github
+.gitattributes
+.gitignore
+.distignore
+
+# Dependencies and build tooling.
+/vendor
+/node_modules
+composer.json
+composer.lock
+
+# Tests and test tooling.
+/tests
+/bin
+phpunit.xml.dist
+phpunit-integration.xml
+.phpunit.result.cache
+
+# Development configuration and docs.
+.editorconfig
+.phpcs.xml
+.wp-env.json
+/README.md
+languages/.gitkeep
+.DS_Store

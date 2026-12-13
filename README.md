@@ -1,6 +1,6 @@
 # Custom 404 Pro
 
-![Banner](banner-772x250.png "Banner")
+![Banner](.wordpress-org/banner-772x250.png "Banner")
 
 Take full control of your WordPress 404 experience. Custom 404 Pro lets you redirect 404 errors to any page on your site or an external URL, log every broken URL your visitors hit, and stay notified — without getting buried in email.
 
@@ -82,9 +82,9 @@ Take full control of your WordPress 404 experience. Custom 404 Pro lets you redi
 
 | | |
 |--|--|
-| ![Activate Plugin](screenshot-1.png) | _Activate the plugin from the WordPress admin_ |
-| ![404 Logs](screenshot-2.png) | _Sortable, searchable log table with bulk actions_ |
-| ![Settings](screenshot-3.png) | _Redirect and notification settings_ |
+| ![Activate Plugin](.wordpress-org/screenshot-1.png) | _Activate the plugin from the WordPress admin_ |
+| ![404 Logs](.wordpress-org/screenshot-2.png) | _Sortable, searchable log table with bulk actions_ |
+| ![Settings](.wordpress-org/screenshot-3.png) | _Redirect and notification settings_ |
 
 ---
 
