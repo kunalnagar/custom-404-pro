@@ -360,4 +360,22 @@ class C404P_Integration_RedirectTest extends WP_UnitTestCase {
 
 		$this->assertNull( $this->redirect_url, 'A draft page 404s for visitors, so redirecting there loops.' );
 	}
+
+	/**
+	 * The logged IP is the connection's, not one a visitor put in a header.
+	 */
+	public function test_logged_ip_ignores_forwarding_headers() {
+		$server                          = $_SERVER;
+		$_SERVER['REMOTE_ADDR']          = '203.0.113.7';
+		$_SERVER['HTTP_CLIENT_IP']       = '198.51.100.1';
+		$_SERVER['HTTP_X_FORWARDED_FOR'] = '<b>spoofed</b>';
+		$this->helpers->update_settings( array( 'logging_enabled' => true ) );
+
+		$this->admin->custom_404_pro_redirect();
+		$_SERVER = $server;
+
+		$logs = $this->helpers->get_logs();
+		$this->assertCount( 1, $logs );
+		$this->assertSame( '203.0.113.7', $logs[0]['ip'] );
+	}
 }
