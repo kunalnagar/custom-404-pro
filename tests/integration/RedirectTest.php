@@ -328,4 +328,36 @@ class C404P_Integration_RedirectTest extends WP_UnitTestCase {
 
 		$this->assertSame( 1, $mail_count, 'Exactly one email should be sent across two consecutive 404s.' );
 	}
+
+	/**
+	 * URL mode does not redirect a 404 to the URL that produced it.
+	 */
+	public function test_url_mode_does_not_redirect_to_the_url_that_404d() {
+		$server                 = $_SERVER;
+		$_SERVER['HTTP_HOST']   = 'example.org';
+		$_SERVER['REQUEST_URI'] = '/gone/';
+		$this->helpers->update_settings( array( 'mode' => 'url', 'mode_url' => 'https://example.org/gone' ) );
+
+		$this->admin->custom_404_pro_redirect();
+		$_SERVER = $server;
+
+		$this->assertNull( $this->redirect_url, 'Redirecting a 404 to itself loops forever.' );
+	}
+
+	/**
+	 * Page mode does not redirect to a page visitors cannot see.
+	 */
+	public function test_page_mode_does_not_redirect_to_a_draft_page() {
+		$page_id = self::factory()->post->create(
+			array(
+				'post_type'   => 'page',
+				'post_status' => 'draft',
+			)
+		);
+		$this->helpers->update_settings( array( 'mode' => 'page', 'mode_page' => (string) $page_id ) );
+
+		$this->admin->custom_404_pro_redirect();
+
+		$this->assertNull( $this->redirect_url, 'A draft page 404s for visitors, so redirecting there loops.' );
+	}
 }
