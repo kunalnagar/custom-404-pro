@@ -5,7 +5,7 @@
 # A WordPress.org language pack, once one exists, takes precedence over this file.
 msgid ""
 msgstr ""
-"Project-Id-Version: Custom 404 Pro 3.17.0\n"
+"Project-Id-Version: Custom 404 Pro 3.18.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/custom-404-pro\n"
 "POT-Creation-Date: 2026-12-13T14:09:54+00:00\n"
 "PO-Revision-Date: 2026-12-13 00:00+0000\n"
