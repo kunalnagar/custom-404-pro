@@ -1,0 +1,41 @@
+# Dependabot version updates.
+#
+# What:     Opens weekly PRs that bump the GitHub Actions this repository uses
+#           (each pinned to a commit SHA with a version comment; Dependabot
+#           updates both) and the Composer development tools (PHPCS, WPCS,
+#           PHPUnit and friends). The plugin itself has no runtime
+#           dependencies.
+# Triggers: Weekly, on Monday. Security updates are separate and immediate.
+# Secrets:  None.
+#
+# Updates are grouped per ecosystem so a week's bumps arrive as one PR each.
+# Every PR runs the full CI and integration suites; review the release notes
+# of anything touching release.yml before merging, since that workflow holds
+# the WordPress.org credentials. DependabotConfigTest keeps every ecosystem
+# in the repository covered.
+
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    commit-message:
+      prefix: chore
+    groups:
+      github-actions:
+        patterns:
+          - '*'
+
+  - package-ecosystem: composer
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    commit-message:
+      prefix: chore
+    groups:
+      composer-dev:
+        patterns:
+          - '*'
