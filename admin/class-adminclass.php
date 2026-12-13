@@ -566,6 +566,7 @@ class AdminClass {
 	 * the admin's HTML mail client.
 	 *
 	 * @since 3.15.5 Escapes all interpolated values.
+	 * @since 3.16.3 No longer sets a From header.
 	 * @param string $ip         User IP address.
 	 * @param string $path       Requested 404 path.
 	 * @param string $referer    HTTP referer.
@@ -580,8 +581,12 @@ class AdminClass {
 		} else {
 			$current_site_name = get_bloginfo( 'name' );
 		}
-		$headers[] = 'From: Site Admin <' . $admin_email . '>' . "\r\n";
-		$headers[] = 'Content-Type: text/html; charset=UTF-8';
+		// No From header: core sends as wordpress@<this site's domain>, or as
+		// whatever an SMTP plugin configures. Before 3.16.3 the mail claimed to
+		// come from admin_email, so for an admin on gmail.com or outlook.com it
+		// was sent from a server those domains do not authorise. DMARC then
+		// sends it to spam or rejects it outright.
+		$headers   = array( 'Content-Type: text/html; charset=UTF-8' );
 		$message   = '<p>' . esc_html__( 'Here are the 404 Log Details:', 'custom-404-pro' ) . '</p>';
 		$message  .= '<table>';
 		$message  .= '<tr>';
