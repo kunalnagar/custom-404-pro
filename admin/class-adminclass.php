@@ -395,15 +395,7 @@ class AdminClass {
 	 */
 	private function custom_404_pro_log( $is_email, $email_cooldown = HOUR_IN_SECONDS ) {
 		global $wpdb;
-		if ( empty( $this->helpers->get_setting( 'log_ip' ) ) ) {
-			$ip = 'N/A';
-		} elseif ( ! empty( $_SERVER['HTTP_CLIENT_IP'] ) ) {
-			$ip = sanitize_text_field( wp_unslash( $_SERVER['HTTP_CLIENT_IP'] ) );
-		} elseif ( ! empty( $_SERVER['HTTP_X_FORWARDED_FOR'] ) ) {
-			$ip = sanitize_text_field( wp_unslash( $_SERVER['HTTP_X_FORWARDED_FOR'] ) );
-		} else {
-			$ip = isset( $_SERVER['REMOTE_ADDR'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) ) : '';
-		}
+		$ip = empty( $this->helpers->get_setting( 'log_ip' ) ) ? 'N/A' : self::client_ip();
 		$path    = isset( $_SERVER['REQUEST_URI'] ) ? esc_url_raw( wp_unslash( $_SERVER['REQUEST_URI'] ) ) : '';
 		$referer = '';
 		if ( array_key_exists( 'HTTP_REFERER', $_SERVER ) ) {
@@ -416,6 +408,49 @@ class AdminClass {
 			self::custom_404_pro_send_mail( $ip, $path, $referer, $user_agent );
 			set_transient( 'custom_404_pro_email_cooldown', true, $email_cooldown );
 		}
+	}
+
+	/**
+	 * Returns the visitor's IP address for the log and notification email.
+	 *
+	 * Taken from REMOTE_ADDR, the address the connection came from. Before
+	 * 3.16.3 the Client-IP and X-Forwarded-For request headers were preferred,
+	 * but any visitor can send those with any value, so anyone could put any
+	 * IP address, or any text at all, into the log and the email.
+	 *
+	 * Behind a reverse proxy or CDN, REMOTE_ADDR is the proxy unless the web
+	 * server restores the client address (most hosts and Cloudflare setups do).
+	 * Where it does not, use the custom_404_pro_client_ip filter to read the
+	 * header that proxy sets.
+	 *
+	 * @since 3.16.3
+	 * @return string A valid IPv4 or IPv6 address, or '' when there is none.
+	 */
+	public static function client_ip(): string {
+		// Validated as an IP address below, which is stricter than sanitising.
+		$remote_addr = isset( $_SERVER['REMOTE_ADDR'] ) ? (string) wp_unslash( $_SERVER['REMOTE_ADDR'] ) : ''; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
+
+		/**
+		 * Filters the IP address recorded for a 404.
+		 *
+		 * Example, for a site behind a proxy that sets X-Real-IP and does not
+		 * restore REMOTE_ADDR itself:
+		 *
+		 *     add_filter( 'custom_404_pro_client_ip', function ( $ip ) {
+		 *         return $_SERVER['HTTP_X_REAL_IP'] ?? $ip;
+		 *     } );
+		 *
+		 * Only do this when every request passes through that proxy; otherwise
+		 * visitors can set the header themselves. A value that is not a valid
+		 * IP address is recorded as empty.
+		 *
+		 * @since 3.16.3
+		 * @param string $ip The connection's address (REMOTE_ADDR).
+		 */
+		$ip = apply_filters( 'custom_404_pro_client_ip', $remote_addr );
+		$ip = is_string( $ip ) ? trim( $ip ) : '';
+
+		return false !== filter_var( $ip, FILTER_VALIDATE_IP ) ? $ip : '';
 	}
 
 	/**
