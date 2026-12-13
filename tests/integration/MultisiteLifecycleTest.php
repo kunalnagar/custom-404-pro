@@ -86,8 +86,12 @@ class C404P_Integration_MultisiteLifecycleTest extends WP_UnitTestCase {
 	 */
 	private function has_table( int $site_id ): bool {
 		global $wpdb;
-		$table = $wpdb->get_blog_prefix( $site_id ) . 'custom_404_pro_logs';
-		return $table === $wpdb->get_var( $wpdb->prepare( 'SHOW TABLES LIKE %s', $wpdb->esc_like( $table ) ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+		// Queried rather than looked up with SHOW TABLES: the test framework turns
+		// CREATE TABLE into CREATE TEMPORARY TABLE, which SHOW TABLES does not list.
+		$suppress = $wpdb->suppress_errors( true );
+		$count    = $wpdb->get_var( 'SELECT COUNT(*) FROM ' . $wpdb->get_blog_prefix( $site_id ) . 'custom_404_pro_logs' ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared
+		$wpdb->suppress_errors( $suppress );
+		return null !== $count;
 	}
 
 	/**
