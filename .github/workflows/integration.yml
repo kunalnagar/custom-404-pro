@@ -10,7 +10,7 @@ on:
 
 jobs:
   integration:
-    name: Integration (PHP ${{ matrix.php }}, WP ${{ matrix.wp }})
+    name: Integration (PHP ${{ matrix.php }}, WP ${{ matrix.wp }}${{ matrix.multisite && ', multisite' || '' }})
     runs-on: ubuntu-latest
     # Jobs flagged experimental track unreleased core and must not block a merge.
     continue-on-error: ${{ matrix.experimental || false }}
@@ -49,6 +49,11 @@ jobs:
           # PHP 8.6 fix (Trac #66512) was not backported to earlier branches.
           - php: '8.6'
             wp: 'latest'
+          # Multisite: activation, deactivation, uninstall and site deletion
+          # behave differently there, and MultisiteLifecycleTest only runs here.
+          - php: '8.3'
+            wp: 'latest'
+            multisite: true
           # Trunk. Allowed to fail: it tracks unreleased core changes.
           - php: '8.3'
             wp: 'nightly'
@@ -85,3 +90,4 @@ jobs:
         run: composer test:integration
         env:
           WP_TESTS_DIR: /tmp/wordpress-tests-lib
+          WP_MULTISITE: ${{ matrix.multisite && '1' || '0' }}

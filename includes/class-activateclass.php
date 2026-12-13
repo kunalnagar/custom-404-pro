@@ -37,12 +37,17 @@ class ActivateClass {
 	 * with activate_plugins can trigger this hook, and the check would silently
 	 * break activation via WP-CLI or automated deployment pipelines.
 	 *
+	 * On Multisite only a network activation sets up every site. Activating
+	 * on one site sets up that site alone; before 3.16.3 it created tables and
+	 * settings on every site in the network.
+	 *
 	 * @since 3.12.9
+	 * @since 3.16.3 Added $network_wide; covers networks of more than 100 sites.
+	 * @param bool $network_wide Whether the plugin is being network-activated.
 	 */
-	public static function activate() {
-		if ( is_multisite() ) {
-			$sites = get_sites( array( 'fields' => 'ids' ) );
-			foreach ( $sites as $blog_id ) {
+	public static function activate( bool $network_wide = false ) {
+		if ( is_multisite() && $network_wide ) {
+			foreach ( Helpers::network_site_ids() as $blog_id ) {
 				switch_to_blog( $blog_id );
 				self::run_activation();
 				restore_current_blog();
