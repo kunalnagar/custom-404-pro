@@ -84,4 +84,19 @@
     <rule ref="WordPress.Security.NonceVerification.Recommended">
         <type>error</type>
     </rule>
+
+    <!--
+        Every translatable string must use the plugin's text domain. Without this
+        property WPCS cannot know the expected domain, so a wrong, misspelled or
+        missing domain passes lint and the string silently never translates.
+        Must match "Text Domain" in the plugin header (TextDomainTest enforces
+        this).
+    -->
+    <rule ref="WordPress.WP.I18n">
+        <properties>
+            <property name="text_domain" type="array">
+                <element value="custom-404-pro"/>
+            </property>
+        </properties>
+    </rule>
 </ruleset>

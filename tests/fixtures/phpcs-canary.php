@@ -74,3 +74,14 @@ function c4p_phpcs_canary_removed_php_features( array $items ) {
 	// PHPCompatibility.Extensions.RemovedExtensions.mysql_DeprecatedRemoved (removed in PHP 7.0).
 	return mysql_query( 'SELECT 1' ) ? $first : null;
 }
+
+/**
+ * Canary: translatable strings without the plugin's text domain.
+ */
+function c4p_phpcs_canary_text_domain() {
+	// WordPress.WP.I18n.TextDomainMismatch.
+	echo esc_html__( 'Wrong domain', 'some-other-plugin' );
+
+	// WordPress.WP.I18n.MissingArgDomain.
+	echo esc_html__( 'Missing domain' );
+}

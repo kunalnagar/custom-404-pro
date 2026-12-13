@@ -35,6 +35,8 @@ class PhpcsCanaryTest extends TestCase {
 		'WordPress.Security.NonceVerification.Recommended',
 		'PHPCompatibility.FunctionUse.RemovedFunctions.eachDeprecated',
 		'PHPCompatibility.Extensions.RemovedExtensions.mysql_DeprecatedRemoved',
+		'WordPress.WP.I18n.TextDomainMismatch',
+		'WordPress.WP.I18n.MissingArgDomain',
 	);
 
 	/**
