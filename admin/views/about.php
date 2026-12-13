@@ -20,7 +20,7 @@ $c4p_author_output = wp_kses(
 
 
 <div class="wrap">
-	<h2><?php esc_html_e( 'Custom 404 Pro Info', 'custom-404-pro' ); ?></h2><br>
+	<h1><?php esc_html_e( 'Custom 404 Pro Info', 'custom-404-pro' ); ?></h1>
 	<div id="poststuff">
 		<div id="post-body" class="metabox-holder columns-2">
 			<div id="post-body-content">
