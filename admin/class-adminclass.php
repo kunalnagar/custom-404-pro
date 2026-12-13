@@ -108,12 +108,12 @@ class AdminClass {
 	 * Shows the notice a plugin redirect asked for.
 	 *
 	 * Redirects carry a short code (c4p-notice=saved), never the message text.
-	 * Before 3.16.3 the text itself travelled in the URL, so anyone could craft
+	 * Before 3.17.0 the text itself travelled in the URL, so anyone could craft
 	 * a link that showed an administrator any message they liked, inside
 	 * wp-admin and styled as a genuine notice. Unknown codes show nothing, and
 	 * notices only appear on the plugin's own screens.
 	 *
-	 * @since 3.16.3 Reads a notice code instead of message text.
+	 * @since 3.17.0 Reads a notice code instead of message text.
 	 */
 	public function custom_404_pro_notices() {
 		if ( ! current_user_can( 'manage_options' ) || ! isset( $_GET['c4p-notice'], $_GET['page'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- display only; the code selects one of a fixed set of messages.
@@ -138,7 +138,7 @@ class AdminClass {
 	/**
 	 * Returns the notice type and message for a notice code.
 	 *
-	 * @since 3.16.3
+	 * @since 3.17.0
 	 * @param string $code  Notice code.
 	 * @param int    $count Number the message reports, where it has one.
 	 * @return array{0: string, 1: string}|null Notice type and message, or null for an unknown code.
@@ -173,7 +173,7 @@ class AdminClass {
 	 *
 	 * Without this, reloading the page or bookmarking it repeats the notice.
 	 *
-	 * @since 3.16.3
+	 * @since 3.17.0
 	 * @param string[] $args Query args core removes.
 	 * @return string[]
 	 */
@@ -187,7 +187,7 @@ class AdminClass {
 	/**
 	 * Redirects to a plugin screen with a notice, then exits.
 	 *
-	 * @since 3.16.3
+	 * @since 3.17.0
 	 * @param string $page   Admin page slug.
 	 * @param string $notice Notice code, see notice_message().
 	 * @param array  $args   Extra query args, such as tab or c4p-count.
@@ -274,7 +274,7 @@ class AdminClass {
 				} elseif ( 'c4p-logs--delete-all' === $action && wp_verify_nonce( $nonce, 'c4p-logs--delete-all' ) ) {
 					// Only the confirmation panel on the Logs screen carries this
 					// nonce. Choosing Delete All in the bulk menu (bulk-logs nonce)
-					// just opens that panel: before 3.16.3 it emptied the table at
+					// just opens that panel: before 3.17.0 it emptied the table at
 					// once, one menu entry away from Delete.
 					$this->helpers->delete_logs( 'all' );
 					$this->redirect_with_notice( 'c4p-main', 'logs-all-deleted' );
@@ -296,7 +296,7 @@ class AdminClass {
 	 * submits "-1". Only reading `action` ignored every choice made in the
 	 * bottom dropdown.
 	 *
-	 * @since 3.16.3
+	 * @since 3.17.0
 	 * @return string Sanitised action name.
 	 */
 	private static function requested_log_action(): string {
@@ -358,7 +358,7 @@ class AdminClass {
 	 * and comes straight back here. A relative target is taken to be on the
 	 * current host.
 	 *
-	 * @since 3.16.3
+	 * @since 3.17.0
 	 * @param string $url Redirect target.
 	 * @return bool True when the target is the current request.
 	 */
@@ -378,7 +378,7 @@ class AdminClass {
 	/**
 	 * Reduces a URL to what decides which resource it addresses.
 	 *
-	 * @since 3.16.3
+	 * @since 3.17.0
 	 * @param string $url          URL, absolute or host-relative.
 	 * @param string $default_host Host (with port) to assume when $url has none.
 	 * @return string|null "host[:port]/path[?query]", or null if unparseable.
@@ -406,7 +406,7 @@ class AdminClass {
 	 * to the same rule. Only http and https survive: anything else, such as a
 	 * javascript: or data: URL, comes back as an empty string.
 	 *
-	 * @since 3.16.3
+	 * @since 3.17.0
 	 * @param mixed $url Raw URL.
 	 * @return string Sanitised URL, or '' when it is not a usable http(s) URL.
 	 */
@@ -476,7 +476,7 @@ class AdminClass {
 	 * account or email address, so WordPress's export and erase tools, which
 	 * look people up by email, cannot find them; the text says so.
 	 *
-	 * @since 3.16.3
+	 * @since 3.17.0
 	 */
 	public function add_privacy_policy_content() {
 		if ( ! function_exists( 'wp_add_privacy_policy_content' ) ) {
@@ -497,7 +497,7 @@ class AdminClass {
 	 * Returns the visitor's IP address for the log and notification email.
 	 *
 	 * Taken from REMOTE_ADDR, the address the connection came from. Before
-	 * 3.16.3 the Client-IP and X-Forwarded-For request headers were preferred,
+	 * 3.17.0 the Client-IP and X-Forwarded-For request headers were preferred,
 	 * but any visitor can send those with any value, so anyone could put any
 	 * IP address, or any text at all, into the log and the email.
 	 *
@@ -506,7 +506,7 @@ class AdminClass {
 	 * Where it does not, use the custom_404_pro_client_ip filter to read the
 	 * header that proxy sets.
 	 *
-	 * @since 3.16.3
+	 * @since 3.17.0
 	 * @return string A valid IPv4 or IPv6 address, or '' when there is none.
 	 */
 	public static function client_ip(): string {
@@ -527,7 +527,7 @@ class AdminClass {
 		 * visitors can set the header themselves. A value that is not a valid
 		 * IP address is recorded as empty.
 		 *
-		 * @since 3.16.3
+		 * @since 3.17.0
 		 * @param string $ip The connection's address (REMOTE_ADDR).
 		 */
 		$ip = apply_filters( 'custom_404_pro_client_ip', $remote_addr );
@@ -570,7 +570,7 @@ class AdminClass {
 	 * the admin's HTML mail client.
 	 *
 	 * @since 3.15.5 Escapes all interpolated values.
-	 * @since 3.16.3 No longer sets a From header.
+	 * @since 3.17.0 No longer sets a From header.
 	 * @param string $ip         User IP address.
 	 * @param string $path       Requested 404 path.
 	 * @param string $referer    HTTP referer.
@@ -586,7 +586,7 @@ class AdminClass {
 			$current_site_name = get_bloginfo( 'name' );
 		}
 		// No From header: core sends as wordpress@<this site's domain>, or as
-		// whatever an SMTP plugin configures. Before 3.16.3 the mail claimed to
+		// whatever an SMTP plugin configures. Before 3.17.0 the mail claimed to
 		// come from admin_email, so for an admin on gmail.com or outlook.com it
 		// was sent from a server those domains do not authorise. DMARC then
 		// sends it to spam or rejects it outright.

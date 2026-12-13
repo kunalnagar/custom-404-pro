@@ -2,7 +2,7 @@
 /**
  * Integration tests for the plugin's admin notices.
  *
- * Until 3.16.3 a redirect put the notice's text in the URL
+ * Until 3.17.0 a redirect put the notice's text in the URL
  * (c4pmessage=Saved!&c4pmessageType=success) and the notice printed whatever
  * text it found, so a crafted link showed an administrator any message the
  * attacker chose, styled as a genuine notice inside wp-admin.

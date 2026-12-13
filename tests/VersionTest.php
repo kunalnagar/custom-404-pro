@@ -114,6 +114,39 @@ class VersionTest extends TestCase {
 		$this->assertSame( $version, $pot_ver, 'languages/custom-404-pro.pot Project-Id-Version must match the plugin version. Run composer makepot, or update the header.' );
 	}
 
+	/**
+	 * Every version the code names in @since or @deprecated was really released.
+	 *
+	 * Fixes written for an expected version keep that number when the release
+	 * is renumbered: 3.17.0 was first planned as 3.16.3, and 40 references had
+	 * to be updated by hand. A version with no changelog entry never shipped,
+	 * so a developer reading "@since 3.16.3" would look for a release that
+	 * does not exist.
+	 */
+	public function test_versions_named_in_code_have_changelog_entries() {
+		$root     = dirname( __DIR__ );
+		$files    = array_merge( array( $root . '/custom-404-pro.php' ), glob( $root . '/includes/*.php' ), glob( $root . '/admin/*.php' ), glob( $root . '/admin/views/*.php' ) );
+		$released = array();
+		preg_match_all( '/^= (\d+\.\d+\.\d+) =$/m', $this->readme, $entries );
+		foreach ( $entries[1] as $entry ) {
+			$released[ $entry ] = true;
+		}
+		$this->assertArrayHasKey( '3.0.0', $released, 'The changelog parser found no entries.' );
+
+		$unknown = array();
+		foreach ( $files as $file ) {
+			preg_match_all( "/(?:@since|@deprecated)\s+(\d+\.\d+\.\d+)|_deprecated_function\([^,]+,\s*'(\d+\.\d+\.\d+)'/", (string) file_get_contents( $file ), $found, PREG_SET_ORDER );
+			foreach ( $found as $match ) {
+				$version = '' !== $match[1] ? $match[1] : $match[2];
+				if ( ! isset( $released[ $version ] ) ) {
+					$unknown[] = basename( $file ) . ': ' . $version;
+				}
+			}
+		}
+
+		$this->assertSame( array(), array_values( array_unique( $unknown ) ), 'These versions have no readme.txt changelog entry.' );
+	}
+
 	// -------------------------------------------------------------------------
 	// Compatibility declarations
 	// -------------------------------------------------------------------------

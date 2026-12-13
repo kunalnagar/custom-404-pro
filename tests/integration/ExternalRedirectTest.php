@@ -131,7 +131,7 @@ class C404P_Integration_ExternalRedirectTest extends WP_UnitTestCase {
 	/**
 	 * A stored non-http URL is never redirected to.
 	 *
-	 * Versions before 3.16.3 saved the URL with sanitize_text_field() only, so
+	 * Versions before 3.17.0 saved the URL with sanitize_text_field() only, so
 	 * a stored value can be anything; it is checked again at redirect time.
 	 *
 	 * @dataProvider unusable_urls

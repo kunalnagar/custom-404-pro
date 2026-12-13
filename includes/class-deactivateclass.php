@@ -19,11 +19,11 @@ class DeactivateClass {
 	 *
 	 * Unschedules the daily log-pruning cron event: on every site for a network
 	 * deactivation, otherwise on the current site. Recurring events never
-	 * expire, so before 3.16.3, when only the current site was cleaned up,
+	 * expire, so before 3.17.0, when only the current site was cleaned up,
 	 * every other site kept firing the event for a callback that was gone.
 	 *
 	 * @since 3.14.0
-	 * @since 3.16.3 Added $network_wide.
+	 * @since 3.17.0 Added $network_wide.
 	 * @param bool $network_wide Whether the plugin is being network-deactivated.
 	 */
 	public static function deactivate( bool $network_wide = false ) {

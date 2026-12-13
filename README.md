@@ -175,6 +175,14 @@ Like the plugin? [Buy me a coffee via PayPal](https://www.paypal.me/kunalnagar/1
 
 See [WordPress.org changelog](https://wordpress.org/plugins/custom-404-pro/changelog/) for the full history.
 
+### 3.17.0
+- Requires WordPress 6.4 or later (was 5.0).
+- Fix URL-mode redirects to other sites, bulk Delete, redirect loops, spoofable logged IPs (see the new `custom_404_pro_client_ip` filter), Multisite activation scope, URL-controlled admin notices, encoded paths on the Logs screen, notification email sender, log time zones, and CSV export paging.
+- Delete All asks for confirmation; logs are listed newest first.
+- Suggested privacy policy text for the 404 log.
+- About page: no PayPal requests, accessibility and translation fixes.
+- Deprecated five unused methods, to be removed in 4.0.0.
+
 ### 3.16.2
 - Ship only the files the plugin needs at runtime. Earlier releases also included the test suite and development tooling, including a deliberately insecure lint test fixture.
 
