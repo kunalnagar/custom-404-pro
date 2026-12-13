@@ -30,7 +30,9 @@ class AdminClassTest extends TestCase {
 		$admin = new AdminClass();
 		$ref   = new ReflectionClass( $admin );
 		$prop  = $ref->getProperty( 'helpers' );
-		$prop->setAccessible( true );
+		if ( PHP_VERSION_ID < 80100 ) { // Needed before PHP 8.1; deprecated (and a no-op) from 8.5.
+			$prop->setAccessible( true );
+		}
 		$this->assertInstanceOf( Helpers::class, $prop->getValue( $admin ) );
 	}
 
@@ -106,7 +108,9 @@ class AdminClassTest extends TestCase {
 	private function normalize( AdminClass $admin, int $page_id ): int {
 		$ref    = new ReflectionClass( $admin );
 		$method = $ref->getMethod( 'normalize_page_id_to_default_language' );
-		$method->setAccessible( true );
+		if ( PHP_VERSION_ID < 80100 ) { // Needed before PHP 8.1; deprecated (and a no-op) from 8.5.
+			$method->setAccessible( true );
+		}
 		return $method->invoke( $admin, $page_id );
 	}
 
