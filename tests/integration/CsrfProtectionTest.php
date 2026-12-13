@@ -248,13 +248,13 @@ class C404P_Integration_CsrfProtectionTest extends WP_UnitTestCase {
 	// -------------------------------------------------------------------------
 
 	/**
-	 * Deleting all logs is rejected without a valid bulk-logs nonce.
+	 * Deleting all logs is rejected without the confirmation panel's nonce.
 	 *
 	 * Includes the single-delete nonce: holding the right to delete selected
 	 * rows must not grant the right to wipe the table.
 	 */
 	public function test_delete_all_logs_rejects_forged_nonces() {
-		foreach ( $this->forged_nonces( 'bulk-logs', 'c4p-logs--delete' ) as $case => $nonce ) {
+		foreach ( $this->forged_nonces( 'c4p-logs--delete-all', 'c4p-logs--delete' ) as $case => $nonce ) {
 			$this->request_log_action( 'c4p-logs--delete-all', $nonce );
 			$this->assertSame( 3, $this->helpers->get_logs_count(), "All logs were deleted with a {$case} nonce." );
 		}
@@ -264,16 +264,28 @@ class C404P_Integration_CsrfProtectionTest extends WP_UnitTestCase {
 	 * Deleting all logs is rejected for a user without manage_options.
 	 */
 	public function test_delete_all_logs_rejects_non_admins() {
-		$this->request_log_action( 'c4p-logs--delete-all', $this->become_subscriber_with_nonce( 'bulk-logs' ) );
+		$this->request_log_action( 'c4p-logs--delete-all', $this->become_subscriber_with_nonce( 'c4p-logs--delete-all' ) );
 
 		$this->assertSame( 3, $this->helpers->get_logs_count() );
 	}
 
 	/**
-	 * With a valid nonce every log is deleted.
+	 * The list table's bulk-logs nonce only opens the confirmation.
+	 *
+	 * Before 3.16.3 it was enough to empty the table, so Delete All took
+	 * effect the moment it was chosen in the bulk menu.
+	 */
+	public function test_delete_all_logs_needs_the_confirmation_nonce() {
+		$this->request_log_action( 'c4p-logs--delete-all', wp_create_nonce( 'bulk-logs' ) );
+
+		$this->assertSame( 3, $this->helpers->get_logs_count() );
+	}
+
+	/**
+	 * With the confirmation's nonce every log is deleted.
 	 */
 	public function test_delete_all_logs_works_with_valid_nonce() {
-		$this->request_log_action( 'c4p-logs--delete-all', wp_create_nonce( 'bulk-logs' ) );
+		$this->request_log_action( 'c4p-logs--delete-all', wp_create_nonce( 'c4p-logs--delete-all' ) );
 
 		$this->assertSame( 0, $this->helpers->get_logs_count() );
 	}

@@ -192,16 +192,67 @@ class C404P_Integration_BulkActionsTest extends WP_UnitTestCase {
 	}
 
 	/**
-	 * Bulk Delete All empties the table from either dropdown.
+	 * Bulk Delete All asks first, and empties the table only once confirmed.
+	 *
+	 * Regression: choosing Delete All, one entry away from Delete, emptied the
+	 * table immediately. The confirmation is read from the page the admin is
+	 * shown after choosing it, and submitted as the browser would.
 	 *
 	 * @dataProvider dropdowns
 	 *
 	 * @param string $dropdown Dropdown name.
 	 */
-	public function test_bulk_delete_all_empties_the_table( string $dropdown ) {
-		$this->submit( $this->render_logs_form(), $dropdown, 'c4p-logs--delete-all' );
+	public function test_bulk_delete_all_asks_before_emptying_the_table( string $dropdown ) {
+		$ids     = $this->log_ids();
+		$form    = $this->render_logs_form();
+		$request = $form['fields'];
+		$request['action']    = '-1';
+		$request['action2']   = '-1';
+		$request[ $dropdown ] = 'c4p-logs--delete-all';
 
-		$this->assertSame( array(), $this->log_ids() );
+		$this->submit( $form, $dropdown, 'c4p-logs--delete-all' );
+		$this->assertSame( $ids, $this->log_ids(), 'Choosing Delete All must not delete anything by itself.' );
+
+		// The page the admin lands on: same request, now rendered.
+		$_GET     = $request;
+		$_REQUEST = $request;
+		ob_start();
+		$this->admin->page_logs();
+		$html = (string) ob_get_clean();
+		$this->clear_request();
+
+		$doc = new DOMDocument();
+		libxml_use_internal_errors( true );
+		$doc->loadHTML( '<?xml encoding="utf-8"?>' . $html );
+		libxml_clear_errors();
+		$xpath   = new DOMXPath( $doc );
+		$confirm = $xpath->query( '//div[@id="c4p-confirm-delete-all"]//form[@method="post"]' )->item( 0 );
+		$this->assertNotNull( $confirm, 'Choosing Delete All must show a confirmation form.' );
+		$this->assertStringContainsString( '5', $xpath->query( '//div[@id="c4p-confirm-delete-all"]//strong' )->item( 0 )->textContent, 'The confirmation says how many entries go.' );
+
+		$post = array();
+		foreach ( $xpath->query( './/input[@type="hidden"]', $confirm ) as $input ) {
+			$post[ $input->getAttribute( 'name' ) ] = $input->getAttribute( 'value' );
+		}
+		$_POST    = $post;
+		$_REQUEST = $post;
+		$this->admin->custom_404_pro_admin_init();
+		$this->clear_request();
+
+		$this->assertSame( array(), $this->log_ids(), 'Confirming must empty the table.' );
+	}
+
+	/**
+	 * The Logs page shows no confirmation unless Delete All was chosen.
+	 */
+	public function test_logs_page_has_no_confirmation_by_default() {
+		$_GET     = array( 'page' => 'c4p-main' );
+		$_REQUEST = $_GET;
+		ob_start();
+		$this->admin->page_logs();
+		$html = (string) ob_get_clean();
+
+		$this->assertStringNotContainsString( 'c4p-confirm-delete-all', $html );
 	}
 
 	/**
