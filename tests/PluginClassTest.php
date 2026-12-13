@@ -115,4 +115,20 @@ class PluginClassTest extends TestCase {
 		}
 		$this->assertTrue( $found, 'removable_query_args must be hooked to AdminClass::removable_query_args' );
 	}
+
+	/**
+	 * The privacy policy suggestion is added on admin_init, where core expects it.
+	 */
+	public function test_privacy_policy_content_is_added_on_admin_init() {
+		$GLOBALS['_test_actions'] = array();
+		new PluginClass();
+
+		$found = false;
+		foreach ( $GLOBALS['_test_actions']['admin_init'] ?? array() as $entry ) {
+			if ( is_array( $entry[0] ) && $entry[0][0] instanceof AdminClass && 'add_privacy_policy_content' === $entry[0][1] ) {
+				$found = true;
+			}
+		}
+		$this->assertTrue( $found, 'admin_init must be hooked to AdminClass::add_privacy_policy_content' );
+	}
 }
