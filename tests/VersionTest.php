@@ -152,4 +152,40 @@ class VersionTest extends TestCase {
 		$tested = $this->capture( '/^Tested up to:\s*(.+)$/m', $this->readme, 'the Tested up to value' );
 		$this->assertSame( '7.2', $tested, 'readme.txt must declare compatibility with WordPress 7.2.' );
 	}
+
+	// -------------------------------------------------------------------------
+	// Lint configuration
+	// -------------------------------------------------------------------------
+
+	/**
+	 * Returns a <config> value from .phpcs.xml.
+	 *
+	 * @param string $name Config name.
+	 * @return string The configured value.
+	 */
+	private function phpcs_config( string $name ): string {
+		$ruleset = file_get_contents( dirname( __DIR__ ) . '/.phpcs.xml' );
+		return $this->capture( '/<config\s+name="' . preg_quote( $name, '/' ) . '"\s+value="([^"]+)"/', $ruleset, "the .phpcs.xml {$name} config" );
+	}
+
+	/**
+	 * PHPCompatibility must check against the PHP floor the plugin declares.
+	 *
+	 * If "Requires PHP" is raised or lowered without updating testVersion, lint
+	 * silently checks compatibility against the wrong versions.
+	 */
+	public function test_phpcs_test_version_starts_at_requires_php() {
+		$requires_php = $this->capture( '/^\s*\*\s*Requires PHP:\s*(.+)$/m', $this->plugin_file, 'the header Requires PHP' );
+
+		$this->assertSame( $requires_php . '-', $this->phpcs_config( 'testVersion' ), '.phpcs.xml testVersion must be "<Requires PHP>-".' );
+	}
+
+	/**
+	 * WPCS must check deprecations against the WordPress floor the plugin declares.
+	 */
+	public function test_phpcs_minimum_wp_version_matches_requires_at_least() {
+		$requires_wp = $this->capture( '/^\s*\*\s*Requires at least:\s*(.+)$/m', $this->plugin_file, 'the header Requires at least' );
+
+		$this->assertSame( $requires_wp, $this->phpcs_config( 'minimum_supported_wp_version' ), '.phpcs.xml minimum_supported_wp_version must match "Requires at least".' );
+	}
 }

@@ -33,6 +33,8 @@ class PhpcsCanaryTest extends TestCase {
 		'WordPress.PHP.RestrictedPHPFunctions.create_function_create_function',
 		'WordPress.Security.NonceVerification.Missing',
 		'WordPress.Security.NonceVerification.Recommended',
+		'PHPCompatibility.FunctionUse.RemovedFunctions.eachDeprecated',
+		'PHPCompatibility.Extensions.RemovedExtensions.mysql_DeprecatedRemoved',
 	);
 
 	/**
