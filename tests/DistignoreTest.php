@@ -35,6 +35,8 @@ class DistignoreTest extends TestCase {
 		'#^admin/.+#',
 		'#^includes/.+#',
 		'#^languages/[^/]+\.pot$#',
+		// Bundled translations: the source .po and the compiled .mo WordPress loads.
+		'#^languages/custom-404-pro-[a-z]{2,3}(_[A-Z]{2})?(_[a-z]+)?\.(po|mo)$#',
 	);
 
 	/**

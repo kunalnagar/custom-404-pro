@@ -1,0 +1,416 @@
+# Japanese translation of Custom 404 Pro.
+# Machine-assisted, following WordPress core's Japanese translations, the ja
+# glossary and the ja translation style guide. Report wording problems at
+# https://github.com/kunalnagar/custom-404-pro/issues
+# A WordPress.org language pack, once one exists, takes precedence over this file.
+msgid ""
+msgstr ""
+"Project-Id-Version: Custom 404 Pro 3.17.0\n"
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"PO-Revision-Date: 2026-12-13 00:00+0000\n"
+"Last-Translator: Custom 404 Pro contributors\n"
+"Language-Team: Japanese\n"
+"X-Domain: custom-404-pro\n"
+
+#. Plugin Name of the plugin
+#: custom-404-pro.php
+#: admin/class-adminclass.php:36
+#: admin/class-adminclass.php:493
+msgid "Custom 404 Pro"
+msgstr "Custom 404 Pro"
+
+#. Plugin URI of the plugin
+#: custom-404-pro.php
+msgid "https://wordpress.org/plugins/custom-404-pro/"
+msgstr "https://ja.wordpress.org/plugins/custom-404-pro/"
+
+#. Description of the plugin
+#: custom-404-pro.php
+msgid "Override the default 404 page with any page or a custom URL from the Admin Panel."
+msgstr "管理画面から、デフォルトの404ページを任意のページまたはカスタム URL に置き換えます。"
+
+#. Author of the plugin
+#: custom-404-pro.php
+msgid "Kunal Nagar"
+msgstr "Kunal Nagar"
+
+#. Author URI of the plugin
+#: custom-404-pro.php
+msgid "https://www.kunalnagar.in"
+msgstr "https://www.kunalnagar.in"
+
+#: admin/class-adminclass.php:37
+#: admin/views/logs.php:24
+msgid "Logs"
+msgstr "ログ"
+
+#: admin/class-adminclass.php:38
+#: admin/views/settings.php:18
+msgid "Settings"
+msgstr "設定"
+
+#: admin/class-adminclass.php:39
+msgid "About"
+msgstr "概要"
+
+#: admin/class-adminclass.php:149
+msgid "Saved!"
+msgstr "保存しました。"
+
+#: admin/class-adminclass.php:151
+msgid "Please enter a valid URL starting with http:// or https://."
+msgstr "http:// または https:// で始まる有効な URL を入力してください。"
+
+#: admin/class-adminclass.php:153
+msgid "Log(s) successfully deleted!"
+msgstr "ログを削除しました。"
+
+#: admin/class-adminclass.php:155
+msgid "Please select a few logs to delete and try again."
+msgstr "削除するログを選択してから、もう一度お試しください。"
+
+#: admin/class-adminclass.php:157
+msgid "All Logs successfully deleted!"
+msgstr "すべてのログを削除しました。"
+
+#. translators: %d: number of log rows pruned
+#: admin/class-adminclass.php:163
+#, php-format
+msgid "Pruned %d log row."
+msgid_plural "Pruned %d log rows."
+msgstr[0] "%d件のログを削除しました。"
+
+#: admin/class-adminclass.php:488
+msgid "The 404 log is not linked to user accounts or email addresses, so WordPress's personal data export and erasure tools cannot find it. To remove someone's entries, search the log for their IP address and delete the results."
+msgstr "404ログはユーザーアカウントやメールアドレスに紐付いていないため、WordPress の個人データのエクスポートや消去のツールでは見つけられません。特定の人の記録を削除するには、その人の IP アドレスでログを検索し、結果を削除してください。"
+
+#: admin/class-adminclass.php:489
+msgid "Suggested text:"
+msgstr "提案テキスト:"
+
+#: admin/class-adminclass.php:490
+msgid "When you request a page on this site that does not exist, we may record the request so that broken links can be found and fixed. The record holds the address you requested, the page that linked to it, your browser's user agent string, the time, and your IP address."
+msgstr "このサイトで存在しないページをリクエストした場合、リンク切れを見つけて修正するために、そのリクエストを記録することがあります。記録には、リクエストしたアドレス、リンク元のページ、お使いのブラウザーのユーザーエージェント文字列、日時、IP アドレスが含まれます。"
+
+#: admin/class-adminclass.php:491
+msgid "These records are stored in this site's database, are not shared with third parties, and are deleted after the retention period the site has set, or by an administrator. The site administrator may also receive them by email."
+msgstr "これらの記録はこのサイトのデータベースに保存し、第三者と共有することはありません。記録はサイトで設定した保存期間を過ぎると削除され、管理者が削除することもあります。また、サイト管理者がメールで受け取る場合があります。"
+
+#: admin/class-adminclass.php:594
+msgid "Here are the 404 Log Details:"
+msgstr "404ログの詳細:"
+
+#: admin/class-adminclass.php:597
+msgid "Site"
+msgstr "サイト"
+
+#: admin/class-adminclass.php:601
+msgid "User IP"
+msgstr "訪問者の IP"
+
+#: admin/class-adminclass.php:605
+msgid "404 Path"
+msgstr "404が発生したパス"
+
+#: admin/class-adminclass.php:609
+#: admin/class-logsclass.php:257
+msgid "Referer"
+msgstr "リファラー"
+
+#: admin/class-adminclass.php:613
+#: admin/class-logsclass.php:258
+msgid "User Agent"
+msgstr "ユーザーエージェント"
+
+#. translators: email subject sent to the site admin when a 404 is logged
+#: admin/class-adminclass.php:620
+msgid "404 Error on Site"
+msgstr "サイトで404エラーが発生しました"
+
+#: admin/class-logsclass.php:255
+msgid "IP"
+msgstr "IP"
+
+#: admin/class-logsclass.php:256
+msgid "Path"
+msgstr "パス"
+
+#: admin/class-logsclass.php:259
+msgid "Created"
+msgstr "記録日時"
+
+#: admin/class-logsclass.php:343
+#: admin/class-logsclass.php:375
+msgid "Delete"
+msgstr "削除"
+
+#. translators: %s: the 404 path recorded in this log row
+#: admin/class-logsclass.php:364
+#, php-format
+msgid "Select log entry for %s"
+msgstr "%s のログを選択"
+
+#: admin/class-logsclass.php:376
+msgid "Delete All"
+msgstr "すべて削除"
+
+#: admin/class-logsclass.php:377
+msgid "Export All (.csv)"
+msgstr "すべてエクスポート (.csv)"
+
+#: admin/views/about.php:19
+#: admin/views/about.php:69
+msgid "(opens in a new tab)"
+msgstr "(新しいタブで開く)"
+
+#: admin/views/about.php:24
+msgid "Custom 404 Pro Info"
+msgstr "Custom 404 Pro の情報"
+
+#: admin/views/about.php:29
+msgid "About the Author"
+msgstr "作成者について"
+
+#: admin/views/about.php:37
+msgid "Hi."
+msgstr "こんにちは。"
+
+#. translators: %s: the author's name, in bold
+#: admin/views/about.php:41
+#, php-format
+msgid "My name is %s and I'm a Front-End Web Developer."
+msgstr "%s です。フロントエンド Web 開発者をしています。"
+
+#. translators: 1: opening link tag, 2: closing link tag
+#: admin/views/about.php:49
+#, php-format
+msgid "For more info and résumé, you can visit my %1$swebsite%2$s."
+msgstr "詳しい情報や経歴は、%1$sサイト%2$sをご覧ください。"
+
+#: admin/views/about.php:63
+msgid "Like the plugin?"
+msgstr "このプラグインが気に入りましたか ?"
+
+#: admin/views/about.php:68
+msgid "Donate with PayPal"
+msgstr "PayPal で寄付"
+
+#: admin/views/about.php:75
+msgid "Plugin Info"
+msgstr "プラグイン情報"
+
+#: admin/views/about.php:78
+msgid "Name:"
+msgstr "名前:"
+
+#: admin/views/about.php:84
+msgid "Version:"
+msgstr "バージョン:"
+
+#: admin/views/about.php:90
+msgid "Author:"
+msgstr "作成者:"
+
+#: admin/views/about.php:96
+msgid "Email:"
+msgstr "メールアドレス:"
+
+#: admin/views/about.php:102
+msgid "Need help?"
+msgstr "お困りですか ?"
+
+#: admin/views/about.php:104
+msgid "Create an Issue"
+msgstr "Issue を作成"
+
+#. translators: %d: number of log rows
+#: admin/views/logs.php:31
+#, php-format
+msgid "Total log entries: %d"
+msgstr "ログの総数: %d件"
+
+#. translators: 1: current log count, 2: max log count
+#: admin/views/logs.php:48
+#, php-format
+msgid "Log table is at %1$d of %2$d rows (90%% threshold reached). Consider pruning or raising the Max Log Count setting."
+msgstr "ログが上限%2$d件のうち%1$d件に達しています (90%% のしきい値に到達)。ログを整理するか、「最大ログ数」の設定を引き上げることを検討してください。"
+
+#: admin/views/logs.php:61
+msgid "Prune Logs Now"
+msgstr "今すぐログを整理"
+
+#. translators: %d: number of log rows
+#: admin/views/logs.php:74
+#, php-format
+msgid "Permanently delete %d log entry?"
+msgid_plural "Permanently delete all %d log entries?"
+msgstr[0] "%d件のログを完全に削除しますか ?"
+
+#: admin/views/logs.php:80
+msgid "This cannot be undone. Export them first if you may need them later."
+msgstr "この操作は取り消すことができません。後で必要になる可能性がある場合は、先にエクスポートしてください。"
+
+#: admin/views/logs.php:86
+msgid "Delete All Logs"
+msgstr "すべてのログを削除"
+
+#: admin/views/logs.php:87
+msgid "Cancel"
+msgstr "キャンセル"
+
+#: admin/views/logs.php:97
+msgid "Search"
+msgstr "検索"
+
+#: admin/views/settings-general.php:27
+msgid "Email"
+msgstr "メール"
+
+#: admin/views/settings-general.php:33
+msgid "If you check this, <b>and logging is enabled</b>, an email will be sent on every error log on the admin's email account. If you're just starting out, it is recommended you uncheck this. Enable it based on your error volume to avoid flooding of your email inbox."
+msgstr "チェックを入れ、<b>ログの記録も有効にしている場合</b>、エラーを記録するたびに管理者のメールアドレスへ通知メールを送信します。使い始めたばかりの場合は、チェックを外しておくことをおすすめします。受信箱があふれないよう、エラーの量に応じて有効にしてください。"
+
+#: admin/views/settings-general.php:43
+msgid "Email Notification Cooldown"
+msgstr "メール通知の間隔"
+
+#: admin/views/settings-general.php:46
+msgid "15 minutes"
+msgstr "15分"
+
+#: admin/views/settings-general.php:47
+msgid "30 minutes"
+msgstr "30分"
+
+#: admin/views/settings-general.php:48
+msgid "1 hour"
+msgstr "1時間"
+
+#: admin/views/settings-general.php:49
+msgid "6 hours"
+msgstr "6時間"
+
+#: admin/views/settings-general.php:50
+msgid "24 hours"
+msgstr "24時間"
+
+#: admin/views/settings-general.php:55
+msgid "Only applies when <b>Email</b> is enabled. After a notification email is sent, no further emails will be sent for the selected duration. This prevents inbox flooding during bot crawls or traffic spikes."
+msgstr "<b>メール</b>が有効な場合にのみ適用します。通知メールを送信した後は、選択した時間が経過するまで次のメールを送信しません。ボットによるクロールやアクセスの急増時に、受信箱があふれるのを防ぎます。"
+
+#: admin/views/settings-general.php:65
+msgid "Logging Status"
+msgstr "ログの記録"
+
+#: admin/views/settings-general.php:69
+msgid "Enabled"
+msgstr "有効"
+
+#: admin/views/settings-general.php:72
+msgid "Disabled"
+msgstr "無効"
+
+#: admin/views/settings-general.php:78
+msgid "If logging status is <b>Enabled</b>, the plugin will capture logs. If the logging status is <b>Disabled</b>, the plugin will stop capturing logs. Please note that your previous logs will <b>NOT</b> be deleted. You may do so from the <b>Logs</b> page."
+msgstr "ログの記録が<b>有効</b>の場合、プラグインはログを記録します。<b>無効</b>の場合は、ログの記録を停止します。なお、これまでのログは削除<b>しません</b>。削除する場合は<b>ログ</b>ページから行ってください。"
+
+#: admin/views/settings-general.php:88
+msgid "Log IP"
+msgstr "IP アドレスを記録"
+
+#: admin/views/settings-general.php:94
+msgid "By default, the IP address of the 404 user agent is captured. If you would like to disable this for privacy reasons, please uncheck this box. When no IP is recorded, it will appear as <b>N/A</b> in the Logs Table as well as the email."
+msgstr "初期設定では、404エラーを発生させたアクセス元の IP アドレスを記録します。プライバシー上の理由で無効にしたい場合は、このチェックボックスをオフにしてください。IP アドレスを記録しない場合、ログの一覧とメールには <b>N/A</b> と表示されます。"
+
+#: admin/views/settings-general.php:104
+msgid "Redirect Code"
+msgstr "リダイレクトのステータスコード"
+
+#: admin/views/settings-general.php:117
+msgid "When a 404 occurs and a redirect mode has been set, it will be performed using this status code."
+msgstr "404エラーが発生し、リダイレクトのモードが設定されている場合、このステータスコードでリダイレクトします。"
+
+#: admin/views/settings-general.php:122
+msgid "Max Log Count"
+msgstr "最大ログ数"
+
+#: admin/views/settings-general.php:128
+msgid "Maximum number of log rows to keep. When the table exceeds this limit, the oldest rows are deleted automatically during the daily cleanup. Set to <b>0</b> to disable (no limit)."
+msgstr "保持するログの最大件数です。この上限を超えると、毎日のクリーンアップで古いものから自動的に削除します。<b>0</b>に設定すると無効になります (上限なし)。"
+
+#: admin/views/settings-general.php:138
+msgid "Max Log Age (days)"
+msgstr "最大保存期間 (日)"
+
+#: admin/views/settings-general.php:144
+msgid "Delete log entries older than this many days during the daily cleanup. Set to <b>0</b> to disable (keep forever)."
+msgstr "毎日のクリーンアップで、この日数より古いログを削除します。<b>0</b>に設定すると無効になります (無期限に保存)。"
+
+#: admin/views/settings-general.php:157
+#: admin/views/settings-global-redirect.php:94
+msgid "Save Changes"
+msgstr "変更を保存"
+
+#: admin/views/settings-global-redirect.php:32
+msgid "Mode"
+msgstr "モード"
+
+#: admin/views/settings-global-redirect.php:35
+msgid "None"
+msgstr "なし"
+
+#: admin/views/settings-global-redirect.php:37
+msgid "WordPress Page"
+msgstr "WordPress の固定ページ"
+
+#: admin/views/settings-global-redirect.php:40
+msgid "URL"
+msgstr "URL"
+
+#: admin/views/settings-global-redirect.php:46
+msgid "<b>WordPress Page:</b> Select any WordPress page as a redirect page."
+msgstr "<b>WordPress の固定ページ:</b> 任意の固定ページをリダイレクト先に選択します。"
+
+#: admin/views/settings-global-redirect.php:56
+msgid "<b>URL:</b> Redirect chosen error requests to a specific URL"
+msgstr "<b>URL:</b> エラーになったリクエストを指定した URL にリダイレクトします"
+
+#: admin/views/settings-global-redirect.php:66
+msgid "Select a Page"
+msgstr "固定ページを選択"
+
+#: admin/views/settings-global-redirect.php:69
+msgid "None (Default Error Page)"
+msgstr "なし (デフォルトのエラーページ)"
+
+#: admin/views/settings-global-redirect.php:77
+msgid "The Default error page will be replaced by the page you choose in this list."
+msgstr "デフォルトのエラーページを、この一覧で選択したページに置き換えます。"
+
+#: admin/views/settings-global-redirect.php:82
+msgid "Enter a URL"
+msgstr "URL を入力"
+
+#: admin/views/settings-global-redirect.php:86
+msgid "Enter a valid URL, for e.g. https://google.com"
+msgstr "有効な URL を入力してください (例: https://google.com)"
+
+#: admin/views/settings-global-redirect.php:101
+msgid "<b>Note: </b>To revert back to the default setting, please choose <b>None</b> from the list and <b>Save Changes</b>."
+msgstr "<b>注: </b>初期設定に戻すには、一覧から<b>なし</b>を選択して<b>変更を保存</b>をクリックしてください。"
+
+#: admin/views/settings.php:19
+msgid "Settings sections"
+msgstr "設定のセクション"
+
+#: admin/views/settings.php:23
+msgid "Redirect"
+msgstr "リダイレクト"
+
+#: admin/views/settings.php:24
+msgid "General"
+msgstr "一般"
