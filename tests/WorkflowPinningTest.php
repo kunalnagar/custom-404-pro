@@ -6,7 +6,7 @@
  * moved by whoever controls that repository, silently changing the code that
  * runs in the workflow. The release workflow runs with WordPress.org SVN
  * credentials in its environment, so it must only run code reviewed at a
- * fixed commit.
+ * fixed commit. Every workflow in .github/workflows is checked.
  *
  * @package Custom_404_Pro
  */
@@ -19,13 +19,34 @@ use PHPUnit\Framework\TestCase;
 class WorkflowPinningTest extends TestCase {
 
 	/**
-	 * Workflows that must pin every action to a commit SHA.
+	 * Returns every workflow file name in .github/workflows.
 	 *
-	 * Add a workflow here once its actions have been pinned.
+	 * Discovered rather than listed, so a workflow added later is checked
+	 * without anyone remembering to register it.
 	 *
-	 * @var string[]
+	 * @return string[]
 	 */
-	const PINNED_WORKFLOWS = array( 'release.yml' );
+	private static function workflow_files(): array {
+		$files = array_merge(
+			glob( dirname( __DIR__ ) . '/.github/workflows/*.yml' ),
+			glob( dirname( __DIR__ ) . '/.github/workflows/*.yaml' )
+		);
+		sort( $files );
+		return array_map( 'basename', $files );
+	}
+
+	/**
+	 * Workflow discovery finds the workflows, so the data-driven tests are not vacuous.
+	 *
+	 * PHPUnit does not fail a test whose data provider returns nothing.
+	 */
+	public function test_workflows_are_discovered() {
+		$files = self::workflow_files();
+
+		foreach ( array( 'ci.yml', 'integration.yml', 'release.yml' ) as $expected ) {
+			$this->assertContains( $expected, $files, "Workflow discovery did not find {$expected}." );
+		}
+	}
 
 	/**
 	 * Returns every `uses:` reference in a workflow, keyed by line number.
@@ -53,7 +74,7 @@ class WorkflowPinningTest extends TestCase {
 	 */
 	public function pinned_workflows(): array {
 		$cases = array();
-		foreach ( self::PINNED_WORKFLOWS as $workflow ) {
+		foreach ( self::workflow_files() as $workflow ) {
 			$cases[ $workflow ] = array( $workflow );
 		}
 		return $cases;
