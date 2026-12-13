@@ -173,10 +173,11 @@ class LogsClass extends WP_List_Table {
 	 * so ties here are routine rather than exotic. `id` is the primary key and
 	 * breaks every tie.
 	 *
-	 * With no sort requested the rows come back in `id` order, which is the
-	 * order the screen showed before pagination moved into SQL.
+	 * With no sort requested the newest rows come first, so the 404s that just
+	 * happened are on page one rather than the last page.
 	 *
 	 * @since 3.15.4
+	 * @since 3.16.3 Newest first by default (was oldest first).
 	 * @param string $order_by Requested orderby query argument.
 	 * @param string $order    Requested sort direction.
 	 * @return string ORDER BY clause, including the leading space.
@@ -185,7 +186,7 @@ class LogsClass extends WP_List_Table {
 		$direction = ( 'DESC' === strtoupper( (string) $order ) ) ? 'DESC' : 'ASC';
 
 		if ( ! isset( self::SORTABLE_COLUMN_MAP[ $order_by ] ) ) {
-			return ' ORDER BY id ASC';
+			return ' ORDER BY id DESC';
 		}
 
 		return ' ORDER BY ' . self::SORTABLE_COLUMN_MAP[ $order_by ] . ' ' . $direction . ', id ' . $direction;

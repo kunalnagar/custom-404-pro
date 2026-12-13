@@ -1,0 +1,171 @@
+<?php
+/**
+ * Integration tests for the admin screens' structure: headings, the settings
+ * tab navigation, the logs search box and the default log order.
+ *
+ * @package Custom_404_Pro
+ */
+
+/**
+ * Admin markup test case.
+ */
+class C404P_Integration_AdminMarkupTest extends WP_UnitTestCase {
+
+	/**
+	 * Admin class under test.
+	 *
+	 * @var AdminClass
+	 */
+	private $admin;
+
+	/**
+	 * Sets up an administrator with three log rows.
+	 */
+	public function setUp(): void {
+		parent::setUp();
+		wp_set_current_user( self::factory()->user->create( array( 'role' => 'administrator' ) ) );
+		ActivateClass::create_tables();
+		ActivateClass::initialize_options();
+		$this->admin = new AdminClass();
+
+		foreach ( array( '/first', '/second', '/third' ) as $path ) {
+			$log             = new stdClass();
+			$log->ip         = '203.0.113.7';
+			$log->path       = $path;
+			$log->referer    = '';
+			$log->user_agent = 'PHPUnit';
+			Helpers::singleton()->create_logs( array( $log ), false );
+		}
+
+		if ( ! function_exists( 'set_current_screen' ) ) {
+			require_once ABSPATH . 'wp-admin/includes/class-wp-screen.php';
+			require_once ABSPATH . 'wp-admin/includes/screen.php';
+		}
+		set_current_screen( 'toplevel_page_c4p-main' );
+	}
+
+	/**
+	 * Resets the request and drops the logs table.
+	 */
+	public function tearDown(): void {
+		global $wpdb;
+		$_GET     = array();
+		$_REQUEST = array();
+		set_current_screen( 'front' );
+		$wpdb->query( 'DROP TABLE IF EXISTS ' . $wpdb->prefix . 'custom_404_pro_logs' ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared
+		parent::tearDown();
+	}
+
+	/**
+	 * Renders an admin page and returns it as an XPath over the DOM.
+	 *
+	 * @param string $method AdminClass page method.
+	 * @param array  $query  Query args for the request.
+	 * @return DOMXPath
+	 */
+	private function render( string $method, array $query ): DOMXPath {
+		$_GET     = $query;
+		$_REQUEST = $query;
+		ob_start();
+		$this->admin->$method();
+		$html = (string) ob_get_clean();
+
+		$doc = new DOMDocument();
+		libxml_use_internal_errors( true );
+		$doc->loadHTML( '<?xml encoding="utf-8"?><div>' . $html . '</div>' );
+		libxml_clear_errors();
+		return new DOMXPath( $doc );
+	}
+
+	/**
+	 * Every plugin screen has exactly one h1, which assistive tech uses as the page title.
+	 *
+	 * @dataProvider pages
+	 *
+	 * @param string $method AdminClass page method.
+	 * @param string $slug   Page slug.
+	 */
+	public function test_each_screen_has_one_h1( string $method, string $slug ) {
+		$xpath = $this->render( $method, array( 'page' => $slug ) );
+
+		$this->assertSame( 1, $xpath->query( '//h1' )->length, "{$slug} must have exactly one h1." );
+		$this->assertNotSame( '', trim( $xpath->query( '//h1' )->item( 0 )->textContent ) );
+	}
+
+	/**
+	 * Plugin screens.
+	 *
+	 * @return array<string, array{0: string, 1: string}>
+	 */
+	public function pages(): array {
+		return array(
+			'logs'     => array( 'page_logs', 'c4p-main' ),
+			'settings' => array( 'page_settings', 'c4p-settings' ),
+			'about'    => array( 'page_about', 'c4p-about' ),
+		);
+	}
+
+	/**
+	 * The settings tabs are a labelled nav, and only the open tab is marked current.
+	 *
+	 * @dataProvider tabs
+	 *
+	 * @param string $tab      Requested tab ('' for the default).
+	 * @param string $expected Slug of the tab that should be current.
+	 */
+	public function test_settings_tabs_mark_the_open_tab_as_current( string $tab, string $expected ) {
+		$query = array( 'page' => 'c4p-settings' );
+		if ( '' !== $tab ) {
+			$query['tab'] = $tab;
+		}
+		$xpath = $this->render( 'page_settings', $query );
+
+		$nav = $xpath->query( '//nav[contains(@class,"nav-tab-wrapper")][@aria-label]' );
+		$this->assertSame( 1, $nav->length, 'The tabs must be a labelled nav element.' );
+
+		$current = $xpath->query( '//nav//a[@aria-current="page"]' );
+		$this->assertSame( 1, $current->length, 'Exactly one tab must be marked current.' );
+		$this->assertStringEndsWith( 'tab=' . $expected, $current->item( 0 )->getAttribute( 'href' ) );
+		$this->assertStringContainsString( 'nav-tab-active', $current->item( 0 )->getAttribute( 'class' ) );
+	}
+
+	/**
+	 * Tabs and which one is current.
+	 *
+	 * @return array<string, array{0: string, 1: string}>
+	 */
+	public function tabs(): array {
+		return array(
+			'default' => array( '', 'global-redirect' ),
+			'redirect' => array( 'global-redirect', 'global-redirect' ),
+			'general' => array( 'general', 'general' ),
+		);
+	}
+
+	/**
+	 * The search box shows the search term exactly, without padding.
+	 *
+	 * The hand-written box wrapped the value in newlines and tabs, so the field
+	 * showed the term indented and searching again sent the whitespace too.
+	 */
+	public function test_search_box_shows_the_term_exactly() {
+		$xpath = $this->render( 'page_logs', array( 'page' => 'c4p-main', 's' => 'second' ) );
+
+		$inputs = $xpath->query( '//form[@id="form_logs"]//input[@name="s"]' );
+		$this->assertSame( 1, $inputs->length, 'The logs form must have one search field.' );
+		$this->assertSame( 'second', $inputs->item( 0 )->getAttribute( 'value' ) );
+
+		$id = $inputs->item( 0 )->getAttribute( 'id' );
+		$this->assertSame( 1, $xpath->query( '//label[@for="' . $id . '"]' )->length, 'The search field must have a label.' );
+	}
+
+	/**
+	 * With no sort chosen, the newest 404s come first.
+	 */
+	public function test_logs_list_newest_first_by_default() {
+		$table = new LogsClass();
+		$table->prepare_items();
+
+		$this->assertSame( array( '/third', '/second', '/first' ), wp_list_pluck( $table->items, 'path' ) );
+	}
+}
