@@ -107,7 +107,10 @@ class LogsClass extends WP_List_Table {
 		// Count every matching row so pagination reports the real total.
 		$total_items = (int) $wpdb->get_var( 'SELECT COUNT(*) FROM ' . $table . $where ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared
 
-		$sql = 'SELECT * FROM ' . $table . $where;
+		// UNIX_TIMESTAMP() turns the TIMESTAMP column back into the real moment,
+		// whatever time zone the MySQL server or session uses, so the screen can
+		// show it in the site's time zone.
+		$sql = 'SELECT *, UNIX_TIMESTAMP(created) AS created_ts FROM ' . $table . $where;
 
 		$order_by = '';
 		$order    = '';
@@ -144,6 +147,7 @@ class LogsClass extends WP_List_Table {
 				'referer'    => (string) $row->referer,
 				'user_agent' => (string) $row->user_agent,
 				'created'    => (string) $row->created,
+				'created_ts' => (int) $row->created_ts,
 			);
 		}
 
@@ -266,10 +270,29 @@ class LogsClass extends WP_List_Table {
 			case 'path':
 			case 'referer':
 			case 'user_agent':
-			case 'created':
 				// WP_List_Table echoes column values verbatim, so escape here.
 				return esc_html( $item[ $column_name ] );
 		}
+	}
+
+	/**
+	 * Renders the Created column in the site's time zone and date format.
+	 *
+	 * Before 3.16.3 the raw MySQL value was printed, which is in the database
+	 * server's time zone (usually UTC) and carries no zone, so on most sites
+	 * every time looked hours off.
+	 *
+	 * @since 3.16.3
+	 * @param array $item Row data.
+	 * @return string Column HTML.
+	 */
+	public function column_created( $item ) {
+		$timestamp = (int) $item['created_ts'];
+		return sprintf(
+			'<time datetime="%1$s">%2$s</time>',
+			esc_attr( gmdate( 'c', $timestamp ) ),
+			esc_html( wp_date( get_option( 'date_format' ) . ' ' . get_option( 'time_format' ), $timestamp ) )
+		);
 	}
 
 	/**
