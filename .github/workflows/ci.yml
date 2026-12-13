@@ -80,6 +80,10 @@ jobs:
           tools: composer
       - name: Install dependencies
         run: composer install --no-progress
+      # TranslationFilesTest runs bin/i18n.sh, which needs msgfmt and msgmerge.
+      # In CI the test fails, rather than skips, when they are missing.
+      - name: Install gettext
+        run: sudo apt-get install -y gettext
       - name: Run PHPUnit
         run: composer test
 

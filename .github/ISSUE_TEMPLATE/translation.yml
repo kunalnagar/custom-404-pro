@@ -1,0 +1,42 @@
+name: Translation problem
+description: Report wrong, unclear or missing wording in a translation of the plugin.
+title: "Translation: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping. No tools are needed: tell us what you see and what it should say.
+        To translate whole strings yourself, see [CONTRIBUTING.md](https://github.com/kunalnagar/custom-404-pro/blob/master/CONTRIBUTING.md#translations).
+  - type: input
+    id: language
+    attributes:
+      label: Language
+      description: The language your WordPress admin is set to.
+      placeholder: Japanese (ja)
+    validations:
+      required: true
+  - type: input
+    id: where
+    attributes:
+      label: Where it appears
+      description: The screen or email, for example "Logs screen", "Settings > General", "notification email".
+      placeholder: Settings > General
+    validations:
+      required: true
+  - type: textarea
+    id: current
+    attributes:
+      label: Current text
+      description: Copy the text exactly as it appears.
+    validations:
+      required: true
+  - type: textarea
+    id: suggested
+    attributes:
+      label: Suggested text
+      description: What it should say. Leave blank if you're not sure.
+  - type: textarea
+    id: why
+    attributes:
+      label: Why
+      description: For example, it's mistranslated, unnatural, uses a different word than WordPress itself, or isn't translated at all.

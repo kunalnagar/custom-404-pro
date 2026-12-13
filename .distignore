@@ -37,5 +37,6 @@ phpunit-integration.xml
 .phpcs.xml
 .wp-env.json
 /README.md
+/CONTRIBUTING.md
 languages/.gitkeep
 .DS_Store
