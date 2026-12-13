@@ -13,7 +13,9 @@
         "lint": "phpcs",
         "test": "phpunit",
         "test:integration": "phpunit -c phpunit-integration.xml",
-        "makepot": "npx wp-env run cli wp i18n make-pot /var/www/html/wp-content/plugins/custom-404-pro /var/www/html/wp-content/plugins/custom-404-pro/languages/custom-404-pro.pot --domain=custom-404-pro --exclude=vendor,tests,node_modules"
+        "makepot": "npx wp-env run cli wp i18n make-pot /var/www/html/wp-content/plugins/custom-404-pro /var/www/html/wp-content/plugins/custom-404-pro/languages/custom-404-pro.pot --domain=custom-404-pro --exclude=vendor,tests,node_modules",
+        "i18n:compile": "bin/i18n.sh compile",
+        "i18n:update": "bin/i18n.sh update"
     },
     "config": {
         "allow-plugins": {

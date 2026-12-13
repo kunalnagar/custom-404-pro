@@ -78,6 +78,10 @@ The plugin records the address the connection came from (`REMOTE_ADDR`). It does
 
 Always uninstall the plugin from the **Plugins** screen (do not delete the folder directly from the server). Deleting the folder bypasses the uninstall hook and leaves orphaned data in the database. Reinstalling over stale data can cause unexpected behaviour.
 
+= Is the plugin available in my language? =
+
+Japanese is included. Other languages are translated by volunteers on [translate.wordpress.org](https://translate.wordpress.org/projects/wp-plugins/custom-404-pro/), and anyone with a WordPress.org account can help. Once a language is 90% translated, WordPress installs it on sites in that language automatically. To report a wrong translation, open an issue on [GitHub](https://github.com/kunalnagar/custom-404-pro/issues/new?template=translation.yml).
+
 = How do I report a bug or request a feature? =
 
 Please open an issue on [GitHub](https://github.com/kunalnagar/custom-404-pro/issues). The WordPress.org support forum is not monitored.

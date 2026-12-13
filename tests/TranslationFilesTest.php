@@ -69,7 +69,7 @@ class TranslationFilesTest extends TestCase {
 	}
 
 	/**
-	 * Every entry is a string the plugin still uses, and none is left fuzzy or empty.
+	 * Every entry is a string the plugin still uses, and none is left fuzzy.
 	 *
 	 * @dataProvider po_files
 	 *
@@ -86,11 +86,11 @@ class TranslationFilesTest extends TestCase {
 			if ( ! isset( $template[ $key ] ) ) {
 				$problems[] = 'not in the template (stale): ' . $entry['msgid'];
 			}
+			// Fuzzy ("needs work" in Poedit) entries are left out of the .mo, so
+			// the string silently stays English. Untranslated entries are fine:
+			// they show in English until someone translates them.
 			if ( $entry['fuzzy'] ) {
-				$problems[] = 'marked fuzzy: ' . $entry['msgid'];
-			}
-			if ( in_array( '', $entry['msgstr'], true ) ) {
-				$problems[] = 'empty translation: ' . $entry['msgid'];
+				$problems[] = 'marked fuzzy, so not compiled; finish it or clear it: ' . $entry['msgid'];
 			}
 		}
 
@@ -110,7 +110,7 @@ class TranslationFilesTest extends TestCase {
 			if ( '' === $key ) {
 				continue;
 			}
-			foreach ( $entry['msgstr'] as $translation ) {
+			foreach ( array_filter( $entry['msgstr'], 'strlen' ) as $translation ) {
 				foreach ( array( '/%(?:\d+\$)?[sd]|%%/', '#</?[a-z]+\b[^>]*>#i' ) as $pattern ) {
 					if ( self::tokens( $pattern, $entry['msgid'] ) !== self::tokens( $pattern, $translation ) ) {
 						$problems[] = $entry['msgid'] . ' => ' . $translation;
@@ -145,6 +145,93 @@ class TranslationFilesTest extends TestCase {
 		ksort( $compiled );
 
 		$this->assertSame( $expected, $compiled, basename( $mo ) . ' is out of date. Recompile it: msgfmt -o ' . basename( $mo ) . ' ' . basename( $file ) );
+	}
+
+	/**
+	 * Copies languages/ into a scratch plugin root for the helper script to work on.
+	 *
+	 * @return string Scratch plugin root.
+	 */
+	private function scratch_copy(): string {
+		foreach ( array( 'msgfmt', 'msgmerge' ) as $tool ) {
+			if ( '' === trim( (string) shell_exec( 'command -v ' . $tool . ' 2>/dev/null' ) ) ) {
+				// CI installs gettext, so a missing tool there is a broken job, not a reason to skip.
+				if ( getenv( 'CI' ) ) {
+					$this->fail( "{$tool} (GNU gettext) must be installed in CI." );
+				}
+				$this->markTestSkipped( "{$tool} (GNU gettext) is not installed." );
+			}
+		}
+		$root = sys_get_temp_dir() . '/c4p-i18n-' . uniqid();
+		mkdir( $root . '/languages', 0777, true );
+		foreach ( glob( self::$root . '/languages/custom-404-pro*' ) as $file ) {
+			copy( $file, $root . '/languages/' . basename( $file ) );
+		}
+		return $root;
+	}
+
+	/**
+	 * Runs bin/i18n.sh against a plugin root.
+	 *
+	 * @param string $command compile or update.
+	 * @param string $root    Plugin root.
+	 */
+	private function run_helper( string $command, string $root ) {
+		exec( escapeshellarg( self::$root . '/bin/i18n.sh' ) . ' ' . escapeshellarg( $command ) . ' ' . escapeshellarg( $root ) . ' 2>&1', $output, $status );
+		$this->assertSame( 0, $status, implode( "\n", $output ) );
+	}
+
+	/**
+	 * Composer exposes the helper as i18n:compile and i18n:update.
+	 */
+	public function test_composer_scripts_call_the_helper() {
+		$scripts = json_decode( (string) file_get_contents( self::$root . '/composer.json' ), true )['scripts'] ?? array();
+
+		$this->assertSame( 'bin/i18n.sh compile', $scripts['i18n:compile'] ?? null );
+		$this->assertSame( 'bin/i18n.sh update', $scripts['i18n:update'] ?? null );
+		$this->assertTrue( is_executable( self::$root . '/bin/i18n.sh' ), 'bin/i18n.sh must be executable.' );
+	}
+
+	/**
+	 * `composer i18n:compile` rebuilds each .mo from its .po.
+	 */
+	public function test_compile_rebuilds_every_mo() {
+		$root = $this->scratch_copy();
+		foreach ( glob( $root . '/languages/*.mo' ) as $mo ) {
+			unlink( $mo );
+		}
+
+		$this->run_helper( 'compile', $root );
+
+		foreach ( glob( $root . '/languages/custom-404-pro-*.po' ) as $po ) {
+			$mo = substr( $po, 0, -3 ) . '.mo';
+			$this->assertFileExists( $mo );
+			$this->assertSame( self::parse_mo( substr( self::$root . '/languages/' . basename( $po ), 0, -3 ) . '.mo' ), self::parse_mo( $mo ), basename( $mo ) . ' differs from the committed one.' );
+		}
+	}
+
+	/**
+	 * `composer i18n:update` adds a new string untranslated and is otherwise a no-op.
+	 */
+	public function test_update_adds_new_strings_and_changes_nothing_else() {
+		$root   = $this->scratch_copy();
+		$before = array();
+		foreach ( glob( $root . '/languages/custom-404-pro-*.po' ) as $po ) {
+			$before[ $po ] = self::parse_po( $po );
+		}
+
+		$this->run_helper( 'update', $root );
+		foreach ( $before as $po => $entries ) {
+			$this->assertSame( $entries, self::parse_po( $po ), basename( $po ) . ' changed although the template did not.' );
+		}
+
+		file_put_contents( $root . '/languages/custom-404-pro.pot', "\n#: admin/new.php:1\nmsgid \"A brand new string\"\nmsgstr \"\"\n", FILE_APPEND );
+		$this->run_helper( 'update', $root );
+		foreach ( array_keys( $before ) as $po ) {
+			$after = self::parse_po( $po );
+			$this->assertArrayHasKey( 'A brand new string', $after, basename( $po ) . ' did not receive the new string.' );
+			$this->assertSame( array( '' ), $after['A brand new string']['msgstr'] );
+		}
 	}
 
 	/**
