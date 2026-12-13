@@ -40,9 +40,9 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        # 7.4 is the floor declared in the plugin header; 8.4 is what sites
-        # running WordPress 7.1 are increasingly shipping on.
-        php: ['7.4', '8.0', '8.1', '8.2', '8.3', '8.4']
+        # 7.4 is the floor declared in the plugin header; 8.6 is the newest
+        # release WordPress 7.2 fully supports.
+        php: ['7.4', '8.0', '8.1', '8.2', '8.3', '8.4', '8.5', '8.6']
     steps:
       - uses: actions/checkout@v4
       - name: Setup PHP ${{ matrix.php }}
