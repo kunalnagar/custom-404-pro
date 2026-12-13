@@ -185,10 +185,15 @@ class AdminClass {
 	 */
 	public function custom_404_pro_admin_init() {
 		if ( current_user_can( 'manage_options' ) ) {
-			if ( array_key_exists( 'action', $_REQUEST ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
-				$action = sanitize_text_field( wp_unslash( $_REQUEST['action'] ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
-				$nonce  = isset( $_REQUEST['_wpnonce'] ) ? sanitize_text_field( wp_unslash( $_REQUEST['_wpnonce'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
-				if ( 'c4p-logs--delete' === $action && wp_verify_nonce( $nonce, 'c4p-logs--delete' ) ) {
+			$action = self::requested_log_action();
+			if ( '' !== $action ) {
+				$nonce = isset( $_REQUEST['_wpnonce'] ) ? sanitize_text_field( wp_unslash( $_REQUEST['_wpnonce'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+				// Two ways to ask for this: the row's Delete link carries a
+				// c4p-logs--delete nonce, and the Delete bulk action submits the list
+				// table form, whose only nonce is bulk-logs. Accepting just the first
+				// left bulk Delete doing nothing from 3.11.1 to 3.16.2. bulk-logs
+				// already authorises Delete All, so accepting it here grants nothing new.
+				if ( 'c4p-logs--delete' === $action && ( wp_verify_nonce( $nonce, 'c4p-logs--delete' ) || wp_verify_nonce( $nonce, 'bulk-logs' ) ) ) {
 					if ( array_key_exists( 'path', $_REQUEST ) ) {
 						$path = is_array( $_REQUEST['path'] ) ? array_map( 'absint', $_REQUEST['path'] ) : absint( $_REQUEST['path'] );
 						$this->helpers->delete_logs( $path );
@@ -225,6 +230,29 @@ class AdminClass {
 				}
 			}
 		}
+	}
+
+	/**
+	 * Returns the log action the request asks for, or '' for none.
+	 *
+	 * The logs list table renders a bulk-action dropdown above the table
+	 * (`action`) and another below it (`action2`); whichever was not used
+	 * submits "-1". Only reading `action` ignored every choice made in the
+	 * bottom dropdown.
+	 *
+	 * @since 3.16.3
+	 * @return string Sanitised action name.
+	 */
+	private static function requested_log_action(): string {
+		foreach ( array( 'action', 'action2' ) as $key ) {
+			if ( isset( $_REQUEST[ $key ] ) && is_string( $_REQUEST[ $key ] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- the caller verifies the nonce for the action returned.
+				$value = sanitize_text_field( wp_unslash( $_REQUEST[ $key ] ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+				if ( '' !== $value && '-1' !== $value ) {
+					return $value;
+				}
+			}
+		}
+		return '';
 	}
 
 	/**
