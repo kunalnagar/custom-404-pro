@@ -124,6 +124,9 @@ class C404P_Integration_BulkActionsTest extends WP_UnitTestCase {
 		foreach ( $xpath->query( './/input[@type="checkbox"][@name="path[]"]', $form ) as $input ) {
 			$checkboxes[] = (int) $input->getAttribute( 'value' );
 		}
+		// Row order follows the table's sort; the tests care about which rows, not their order.
+		sort( $checkboxes );
+
 		$actions = array();
 		foreach ( $xpath->query( './/select[@name="action" or @name="action2"]', $form ) as $select ) {
 			foreach ( $xpath->query( './option', $select ) as $option ) {
