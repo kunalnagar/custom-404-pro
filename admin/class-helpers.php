@@ -114,6 +114,45 @@ class Helpers {
 	}
 
 	/**
+	 * Returns the ID of every site in the network.
+	 *
+	 * get_sites() returns at most 100 sites unless told otherwise, so network
+	 * activation and uninstall used to skip every site after the hundredth.
+	 *
+	 * @since 3.16.3
+	 * @return int[] Site IDs.
+	 */
+	public static function network_site_ids(): array {
+		return array_map(
+			'intval',
+			get_sites(
+				array(
+					'fields' => 'ids',
+					'number' => 0,
+				)
+			)
+		);
+	}
+
+	/**
+	 * Adds this plugin's tables to those dropped when a Multisite site is deleted.
+	 *
+	 * Hooked to wpmu_drop_tables, which core applies while switched to the site
+	 * being deleted, so $wpdb->prefix is that site's prefix.
+	 *
+	 * @since 3.16.3
+	 * @param string[] $tables Tables core will drop.
+	 * @return string[]
+	 */
+	public static function add_site_tables( $tables ): array {
+		global $wpdb;
+		$tables   = (array) $tables;
+		$tables[] = $wpdb->prefix . 'custom_404_pro_logs';
+		$tables[] = $wpdb->prefix . 'custom_404_pro_options';
+		return $tables;
+	}
+
+	/**
 	 * Generates an admin notice HTML string.
 	 *
 	 * @param string $type    Notice type (success, error, warning, info).

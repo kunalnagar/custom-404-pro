@@ -18,8 +18,7 @@ class UninstallClass {
 	 */
 	public static function uninstall() {
 		if ( is_multisite() ) {
-			$sites = get_sites( array( 'fields' => 'ids' ) );
-			foreach ( $sites as $blog_id ) {
+			foreach ( Helpers::network_site_ids() as $blog_id ) {
 				switch_to_blog( $blog_id );
 				self::cleanup_site();
 				restore_current_blog();

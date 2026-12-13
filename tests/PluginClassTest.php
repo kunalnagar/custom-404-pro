@@ -85,4 +85,18 @@ class PluginClassTest extends TestCase {
 
 		$this->assertCount( 2, $GLOBALS['_load_plugin_textdomain_calls'] );
 	}
+
+	/**
+	 * Deleting a Multisite site drops this plugin's tables along with core's.
+	 */
+	public function test_site_tables_are_dropped_with_a_deleted_site() {
+		$GLOBALS['_test_filters'] = array();
+		new PluginClass();
+
+		$this->assertContains(
+			array( 'Helpers', 'add_site_tables' ),
+			$GLOBALS['_test_filters']['wpmu_drop_tables'] ?? array(),
+			'wpmu_drop_tables must be hooked to Helpers::add_site_tables'
+		);
+	}
 }
