@@ -175,6 +175,9 @@ Like the plugin? [Buy me a coffee via PayPal](https://www.paypal.me/kunalnagar/1
 
 See [WordPress.org changelog](https://wordpress.org/plugins/custom-404-pro/changelog/) for the full history.
 
+### 3.16.2
+- Ship only the files the plugin needs at runtime. Earlier releases also included the test suite and development tooling, including a deliberately insecure lint test fixture.
+
 ### 3.16.1
 - Confirm compatibility with WordPress 7.2 and PHP 8.6.
 

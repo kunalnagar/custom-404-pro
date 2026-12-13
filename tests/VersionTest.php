@@ -100,6 +100,20 @@ class VersionTest extends TestCase {
 		);
 	}
 
+	/**
+	 * The translation template must name the version being shipped.
+	 *
+	 * It is easy to miss because regenerating it needs wp-env: 3.16.1 shipped
+	 * with a template still labelled 3.16.0.
+	 */
+	public function test_pot_project_version_matches_plugin_version() {
+		$version = $this->capture( "/define\(\s*'CUSTOM_404_PRO_VERSION',\s*'([^']+)'\s*\)/", $this->plugin_file, 'the CUSTOM_404_PRO_VERSION constant' );
+		$pot     = file_get_contents( dirname( __DIR__ ) . '/languages/custom-404-pro.pot' );
+		$pot_ver = $this->capture( '/^"Project-Id-Version: Custom 404 Pro ([^\\\\"]+)\\\\n"$/m', $pot, 'the .pot Project-Id-Version header' );
+
+		$this->assertSame( $version, $pot_ver, 'languages/custom-404-pro.pot Project-Id-Version must match the plugin version. Run composer makepot, or update the header.' );
+	}
+
 	// -------------------------------------------------------------------------
 	// Compatibility declarations
 	// -------------------------------------------------------------------------
