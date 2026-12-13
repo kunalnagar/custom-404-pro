@@ -395,8 +395,6 @@ class Helpers {
 	 * @since 3.15.5 Streams in batches; values are CSV-quoted and formula-escaped.
 	 */
 	public function export_logs_csv() {
-		global $wpdb;
-
 		$filename = 'custom-404-pro-logs-' . gmdate( 'Y-m-d-His' ) . '.csv';
 
 		nocache_headers();
@@ -408,6 +406,30 @@ class Helpers {
 			return;
 		}
 
+		$this->stream_logs_csv( $handle );
+
+		fclose( $handle ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fclose -- closes the php://output stream, not a file.
+		exit;
+	}
+
+	/**
+	 * Writes the header row and every log row to an open CSV stream.
+	 *
+	 * Pages by primary key (WHERE id > last id seen) rather than LIMIT/OFFSET.
+	 * OFFSET makes MySQL read and discard every earlier row on each batch, so
+	 * the export slowed down quadratically with the table's size. It also
+	 * skipped rows: when the oldest rows were deleted mid-export, as the daily
+	 * prune does, every later batch shifted forward past rows that still
+	 * existed.
+	 *
+	 * @since 3.16.3
+	 * @param resource $handle     Open stream to write to.
+	 * @param int      $batch_size Rows read per query.
+	 * @return int Number of log rows written.
+	 */
+	public function stream_logs_csv( $handle, int $batch_size = self::EXPORT_BATCH_SIZE ): int {
+		global $wpdb;
+
 		$columns = $this->get_logs_columns();
 		$fields  = array();
 		foreach ( (array) $columns as $column ) {
@@ -417,25 +439,25 @@ class Helpers {
 			$this->write_csv_row( $handle, $fields );
 		}
 
-		$table     = $wpdb->prefix . $this->table_logs;
-		$offset    = 0;
-		$row_count = 0;
+		$table      = $wpdb->prefix . $this->table_logs;
+		$batch_size = max( 1, $batch_size );
+		$last_id    = 0;
+		$written    = 0;
 		do {
 			$rows = (array) $wpdb->get_results( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared
 				// $table is $wpdb->prefix plus a constant; the %i identifier placeholder needs WordPress 6.2.
-				$wpdb->prepare( 'SELECT * FROM ' . $table . ' ORDER BY id ASC LIMIT %d OFFSET %d', self::EXPORT_BATCH_SIZE, $offset ), // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
+				$wpdb->prepare( 'SELECT * FROM ' . $table . ' WHERE id > %d ORDER BY id ASC LIMIT %d', $last_id, $batch_size ), // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
 				ARRAY_A
 			);
 			$row_count = count( $rows );
 
 			foreach ( $rows as $row ) {
 				$this->write_csv_row( $handle, array_map( array( $this, 'escape_csv_value' ), $row ) );
+				$last_id = (int) $row['id'];
+				++$written;
 			}
+		} while ( $row_count === $batch_size );
 
-			$offset += self::EXPORT_BATCH_SIZE;
-		} while ( self::EXPORT_BATCH_SIZE === $row_count );
-
-		fclose( $handle ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fclose -- closes the php://output stream, not a file.
-		exit;
+		return $written;
 	}
 }
