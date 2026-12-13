@@ -14,6 +14,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 // Without markup: by default Title and Author come back wrapped in links,
 // and the escaped Title used to show the raw <a href="..."> tag as text.
 $c4p_plugin_data = get_plugin_data( dirname( __DIR__, 2 ) . '/custom-404-pro.php', false );
+
+// Appended inside every link that opens a new tab, so screen readers say so.
+$c4p_new_tab = '<span class="screen-reader-text"> ' . esc_html__( '(opens in a new tab)', 'custom-404-pro' ) . '</span>';
 ?>
 
 
@@ -23,16 +26,33 @@ $c4p_plugin_data = get_plugin_data( dirname( __DIR__, 2 ) . '/custom-404-pro.php
 		<div id="post-body" class="metabox-holder columns-2">
 			<div id="post-body-content">
 				<div class="postbox">
-					<h3 class="hndle"><span><?php esc_html_e( 'About the Author', 'custom-404-pro' ); ?></span></h3>
+					<h2 class="hndle"><span><?php esc_html_e( 'About the Author', 'custom-404-pro' ); ?></span></h2>
 					<div class="inside">
 						<div class="c4p-clearfix">
 							<div class="c4p-left">
-								<img src="<?php echo esc_url( plugin_dir_url( __FILE__ ) . 'me.jpg' ); ?>" class="c4p-author-image"/>
+								<?php // Decorative: the text beside it names the author. ?>
+								<img src="<?php echo esc_url( plugin_dir_url( __FILE__ ) . 'me.jpg' ); ?>" class="c4p-author-image" alt="" width="392" height="392" />
 							</div>
 							<div class="c4p-left" style="width: 70%">
-								<p>Hi.</p>
-								<p>My name is <b>Kunal Nagar</b> and I'm a Front-End Web Developer.</p>
-								<p>For more info and résumé, you can visit my <a href="https://www.kunalnagar.in" target="_blank" rel="noopener noreferrer">website</a>.</p>
+								<p><?php esc_html_e( 'Hi.', 'custom-404-pro' ); ?></p>
+								<p>
+									<?php
+									/* translators: %s: the author's name, in bold */
+									echo wp_kses_post( sprintf( __( 'My name is %s and I\'m a Front-End Web Developer.', 'custom-404-pro' ), '<b>Kunal Nagar</b>' ) );
+									?>
+								</p>
+								<p>
+									<?php
+									echo wp_kses_post(
+										sprintf(
+											/* translators: 1: opening link tag, 2: closing link tag */
+											__( 'For more info and résumé, you can visit my %1$swebsite%2$s.', 'custom-404-pro' ),
+											'<a href="https://www.kunalnagar.in" target="_blank" rel="noopener noreferrer">',
+											$c4p_new_tab . '</a>'
+										)
+									);
+									?>
+								</p>
 							</div>
 						</div>
 					</div>
@@ -40,7 +60,7 @@ $c4p_plugin_data = get_plugin_data( dirname( __DIR__, 2 ) . '/custom-404-pro.php
 			</div>
 			<div id="postbox-container-1" class="postbox-container">
 				<div class="postbox">
-					<h3 class="hndle ui-sortable-handle"><?php esc_html_e( 'Like the plugin?', 'custom-404-pro' ); ?></h3>
+					<h2 class="hndle"><?php esc_html_e( 'Like the plugin?', 'custom-404-pro' ); ?></h2>
 					<div class="inside">
 						<div class="misc-pub-section">
 							<?php // A plain link: nothing is loaded from PayPal until the admin chooses to go there. ?>
@@ -52,34 +72,34 @@ $c4p_plugin_data = get_plugin_data( dirname( __DIR__, 2 ) . '/custom-404-pro.php
 					</div>
 				</div>
 				<div class="postbox">
-					<h3 class="hndle ui-sortable-handle"><?php esc_html_e( 'Plugin Info', 'custom-404-pro' ); ?></h3>
+					<h2 class="hndle"><?php esc_html_e( 'Plugin Info', 'custom-404-pro' ); ?></h2>
 					<div class="inside">
 						<div class="misc-pub-section">
-							<label><?php esc_html_e( 'Name:', 'custom-404-pro' ); ?></label>
+							<span class="c4p-info-label"><?php esc_html_e( 'Name:', 'custom-404-pro' ); ?></span>
 							<span>
 							<b><?php echo esc_html( $c4p_plugin_data['Name'] ); ?></b>
 							</span>
 						</div>
 						<div class="misc-pub-section">
-							<label><?php esc_html_e( 'Version:', 'custom-404-pro' ); ?></label>
+							<span class="c4p-info-label"><?php esc_html_e( 'Version:', 'custom-404-pro' ); ?></span>
 							<span>
 							<b><?php echo esc_html( $c4p_plugin_data['Version'] ); ?></b>
 							</span>
 						</div>
 						<div class="misc-pub-section">
-							<label><?php esc_html_e( 'Author:', 'custom-404-pro' ); ?></label>
+							<span class="c4p-info-label"><?php esc_html_e( 'Author:', 'custom-404-pro' ); ?></span>
 							<span>
-							<b><a href="<?php echo esc_url( $c4p_plugin_data['AuthorURI'] ); ?>" target="_blank" rel="noopener noreferrer"><?php echo esc_html( $c4p_plugin_data['Author'] ); ?></a></b>
+							<b><a href="<?php echo esc_url( $c4p_plugin_data['AuthorURI'] ); ?>" target="_blank" rel="noopener noreferrer"><?php echo esc_html( $c4p_plugin_data['Author'] ) . wp_kses_post( $c4p_new_tab ); ?></a></b>
 							</span>
 						</div>
 						<div class="misc-pub-section">
-							<label><?php esc_html_e( 'Email:', 'custom-404-pro' ); ?></label>
+							<span class="c4p-info-label"><?php esc_html_e( 'Email:', 'custom-404-pro' ); ?></span>
 							<span>
 							<b><a href="mailto:hireme@kunalnagar.in">hireme@kunalnagar.in</a></b>
 							</span>
 						</div>
 						<div class="misc-pub-section">
-							<label><?php esc_html_e( 'Need help?', 'custom-404-pro' ); ?></label>
+							<span class="c4p-info-label"><?php esc_html_e( 'Need help?', 'custom-404-pro' ); ?></span>
 							<span>
 							<b><a href="https://github.com/kunalnagar/custom-404-pro/issues"><?php esc_html_e( 'Create an Issue', 'custom-404-pro' ); ?></a></b>
 							</span>
