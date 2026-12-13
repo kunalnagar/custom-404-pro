@@ -305,6 +305,39 @@ function wp_safe_redirect( string $location, int $status = 302 ): bool {
 	return false;
 }
 
+/**
+ * Stub for WordPress get_post_status().
+ *
+ * Returns $GLOBALS['_test_post_status'][$post_id], defaulting to 'publish'.
+ *
+ * @param int $post_id Post ID.
+ * @return string|false
+ */
+function get_post_status( $post_id = 0 ) {
+	return $GLOBALS['_test_post_status'][ $post_id ] ?? 'publish';
+}
+
+/**
+ * Stub for WordPress wp_parse_url().
+ *
+ * @param string $url       URL.
+ * @param int    $component Component, or -1 for all.
+ * @return mixed
+ */
+function wp_parse_url( $url, $component = -1 ) {
+	return parse_url( $url, $component ); // phpcs:ignore WordPress.WP.AlternativeFunctions.parse_url_parse_url -- this is the stub for wp_parse_url().
+}
+
+/**
+ * Stub for WordPress wp_unslash().
+ *
+ * @param mixed $value Value.
+ * @return mixed
+ */
+function wp_unslash( $value ) {
+	return is_string( $value ) ? stripslashes( $value ) : $value;
+}
+
 require_once dirname( __DIR__ ) . '/admin/class-helpers.php';
 require_once dirname( __DIR__ ) . '/admin/class-adminclass.php';
 require_once dirname( __DIR__ ) . '/includes/class-pluginclass.php';

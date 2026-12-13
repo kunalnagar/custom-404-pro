@@ -266,9 +266,11 @@ class AdminClass {
 				self::custom_404_pro_log( $options['send_email'] ?? '', $email_cooldown );
 			}
 			if ( 'page' === ( $options['mode'] ?? '' ) ) {
-				$page_id   = $this->resolve_multilingual_page_id( (int) ( $options['mode_page'] ?? 0 ) );
-				$permalink = get_permalink( $page_id );
-				if ( $permalink ) {
+				$page_id = $this->resolve_multilingual_page_id( (int) ( $options['mode_page'] ?? 0 ) );
+				// Visitors can only see a published page. A draft, pending, private or
+				// trashed page 404s for them too, so redirecting there would loop.
+				$permalink = 'publish' === get_post_status( $page_id ) ? get_permalink( $page_id ) : false;
+				if ( $permalink && ! self::is_current_request_url( $permalink ) ) {
 					if ( wp_safe_redirect( $permalink, (int) ( $options['redirect_error_code'] ?? 302 ) ) ) {
 						exit;
 					}
@@ -279,11 +281,65 @@ class AdminClass {
 				// typed in, normally on another site, and wp_safe_redirect() replaces
 				// any host outside allowed_redirect_hosts with wp-admin. Between 3.12.3
 				// and 3.16.2 that sent every visitor who hit a 404 to the login screen.
-				if ( '' !== $url && wp_redirect( $url, (int) ( $options['redirect_error_code'] ?? 302 ), 'Custom 404 Pro' ) ) { // phpcs:ignore WordPress.Security.SafeRedirect.wp_redirect_wp_redirect -- admin-configured, deliberately off-site target.
+				if ( '' !== $url && ! self::is_current_request_url( $url ) && wp_redirect( $url, (int) ( $options['redirect_error_code'] ?? 302 ), 'Custom 404 Pro' ) ) { // phpcs:ignore WordPress.Security.SafeRedirect.wp_redirect_wp_redirect -- admin-configured, deliberately off-site target.
 					exit;
 				}
 			}
 		}
+	}
+
+	/**
+	 * Whether a URL points back at the request currently being handled.
+	 *
+	 * Redirecting a 404 to the address that produced it is an endless loop: the
+	 * browser gives up after about twenty hops, and every hop writes a log row.
+	 * It happens when the configured URL is itself missing, or when an admin
+	 * picks the URL of a page that does not exist yet.
+	 *
+	 * Compared on host, port, path and query. The scheme, a trailing slash and
+	 * the fragment are ignored, because none of them changes what WordPress
+	 * serves: an http:// target on an https-only site is upgraded by the server
+	 * and comes straight back here. A relative target is taken to be on the
+	 * current host.
+	 *
+	 * @since 3.16.3
+	 * @param string $url Redirect target.
+	 * @return bool True when the target is the current request.
+	 */
+	public static function is_current_request_url( string $url ): bool {
+		// Only compared, never stored or output, so no sanitising is needed.
+		$host = isset( $_SERVER['HTTP_HOST'] ) ? (string) wp_unslash( $_SERVER['HTTP_HOST'] ) : ''; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
+		$uri  = isset( $_SERVER['REQUEST_URI'] ) ? (string) wp_unslash( $_SERVER['REQUEST_URI'] ) : ''; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
+		if ( '' === $host || '' === $uri ) {
+			return false;
+		}
+
+		$current = self::url_identity( '//' . $host . $uri, '' );
+		$target  = self::url_identity( $url, null === $current ? '' : strtok( $current, '/' ) );
+		return null !== $current && $current === $target;
+	}
+
+	/**
+	 * Reduces a URL to what decides which resource it addresses.
+	 *
+	 * @since 3.16.3
+	 * @param string $url          URL, absolute or host-relative.
+	 * @param string $default_host Host (with port) to assume when $url has none.
+	 * @return string|null "host[:port]/path[?query]", or null if unparseable.
+	 */
+	private static function url_identity( string $url, string $default_host ): ?string {
+		$parts = wp_parse_url( $url );
+		if ( false === $parts ) {
+			return null;
+		}
+		if ( isset( $parts['host'] ) ) {
+			$host = strtolower( $parts['host'] ) . ( isset( $parts['port'] ) ? ':' . $parts['port'] : '' );
+		} else {
+			$host = $default_host;
+		}
+		$path  = '/' . trim( $parts['path'] ?? '', '/' );
+		$query = isset( $parts['query'] ) && '' !== $parts['query'] ? '?' . $parts['query'] : '';
+		return $host . $path . $query;
 	}
 
 	/**
