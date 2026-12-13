@@ -215,7 +215,7 @@ class C404P_Integration_CsrfProtectionTest extends WP_UnitTestCase {
 	public function test_delete_selected_logs_rejects_forged_nonces() {
 		$ids = $this->log_ids();
 
-		foreach ( $this->forged_nonces( 'c4p-logs--delete', 'bulk-logs' ) as $case => $nonce ) {
+		foreach ( $this->forged_nonces( 'c4p-logs--delete', 'c4p-logs--prune' ) as $case => $nonce ) {
 			$this->request_log_action( 'c4p-logs--delete', $nonce, array( 'path' => $ids ) );
 			$this->assertSame( $ids, $this->log_ids(), "Logs were deleted with a {$case} nonce." );
 		}
