@@ -162,12 +162,15 @@ class LogsClass extends WP_List_Table {
 	 * user input into the query. An unrecognised column is ignored entirely.
 	 *
 	 * @since 3.15.4 Column names are whitelisted; unknown values no longer emit a bare direction.
+	 * @deprecated 3.16.3 prepare_items() builds the clause itself; nothing calls
+	 *             this. To be removed in 4.0.0.
 	 * @param string $order_by Requested orderby query argument.
 	 * @param string $order    Requested sort direction.
 	 * @param string $sql      SQL query string built so far.
 	 * @return string Modified SQL query string.
 	 */
 	public function manage_sorting( $order_by, $order, $sql ) {
+		_deprecated_function( __METHOD__, '3.16.3' );
 		if ( ! isset( self::SORTABLE_COLUMN_MAP[ $order_by ] ) ) {
 			return $sql;
 		}
@@ -230,11 +233,14 @@ class LogsClass extends WP_List_Table {
 	/**
 	 * Handles search filtering of the logs table.
 	 *
+	 * @deprecated 3.16.3 prepare_items() builds the clause itself; nothing calls
+	 *             this. To be removed in 4.0.0.
 	 * @param string $search Search string.
 	 * @param string $sql SQL query string.
 	 * @return string Modified SQL query string.
 	 */
 	public function manage_search( $search, $sql ) {
+		_deprecated_function( __METHOD__, '3.16.3' );
 		return $sql . $this->build_search_clause( $search );
 	}
 
