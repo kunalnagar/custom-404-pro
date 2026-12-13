@@ -63,6 +63,33 @@ $max_days    = isset( $options['log_retention_days'] ) ? (int) $options['log_ret
 	</p>
 	<?php endif; ?>
 
+	<?php if ( 'c4p-logs--delete-all' === self::requested_log_action() ) : ?>
+		<div class="notice notice-warning inline" id="c4p-confirm-delete-all">
+			<p>
+				<strong>
+					<?php
+					echo esc_html(
+						sprintf(
+							/* translators: %d: number of log rows */
+							_n( 'Permanently delete %d log entry?', 'Permanently delete all %d log entries?', $total_count, 'custom-404-pro' ),
+							(int) $total_count
+						)
+					);
+					?>
+				</strong>
+				<?php esc_html_e( 'This cannot be undone. Export them first if you may need them later.', 'custom-404-pro' ); ?>
+			</p>
+			<form method="post" action="<?php echo esc_url( admin_url( 'admin.php?page=c4p-main' ) ); ?>">
+				<input type="hidden" name="action" value="c4p-logs--delete-all" />
+				<?php wp_nonce_field( 'c4p-logs--delete-all' ); ?>
+				<p>
+					<?php submit_button( __( 'Delete All Logs', 'custom-404-pro' ), 'primary', 'submit', false ); ?>
+					<a class="button" href="<?php echo esc_url( admin_url( 'admin.php?page=c4p-main' ) ); ?>"><?php esc_html_e( 'Cancel', 'custom-404-pro' ); ?></a>
+				</p>
+			</form>
+		</div>
+	<?php endif; ?>
+
 	<form id="form_logs" method="GET">
 		<!-- For plugins, we also need to ensure that the form posts back to our current page -->
 		<input type="hidden" name="page" value="<?php echo esc_attr( sanitize_text_field( wp_unslash( $_REQUEST['page'] ?? '' ) ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended ?>" />

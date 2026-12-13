@@ -261,8 +261,8 @@ class AdminClass {
 				// Two ways to ask for this: the row's Delete link carries a
 				// c4p-logs--delete nonce, and the Delete bulk action submits the list
 				// table form, whose only nonce is bulk-logs. Accepting just the first
-				// left bulk Delete doing nothing from 3.11.1 to 3.16.2. bulk-logs
-				// already authorises Delete All, so accepting it here grants nothing new.
+				// left bulk Delete doing nothing from 3.11.1 to 3.16.2. bulk-logs is
+				// the list table's own nonce and only ever deletes the ticked rows.
 				if ( 'c4p-logs--delete' === $action && ( wp_verify_nonce( $nonce, 'c4p-logs--delete' ) || wp_verify_nonce( $nonce, 'bulk-logs' ) ) ) {
 					if ( array_key_exists( 'path', $_REQUEST ) ) {
 						$path = is_array( $_REQUEST['path'] ) ? array_map( 'absint', $_REQUEST['path'] ) : absint( $_REQUEST['path'] );
@@ -271,7 +271,11 @@ class AdminClass {
 					} else {
 						$this->redirect_with_notice( 'c4p-main', 'logs-none-selected' );
 					}
-				} elseif ( 'c4p-logs--delete-all' === $action && wp_verify_nonce( $nonce, 'bulk-logs' ) ) {
+				} elseif ( 'c4p-logs--delete-all' === $action && wp_verify_nonce( $nonce, 'c4p-logs--delete-all' ) ) {
+					// Only the confirmation panel on the Logs screen carries this
+					// nonce. Choosing Delete All in the bulk menu (bulk-logs nonce)
+					// just opens that panel: before 3.16.3 it emptied the table at
+					// once, one menu entry away from Delete.
 					$this->helpers->delete_logs( 'all' );
 					$this->redirect_with_notice( 'c4p-main', 'logs-all-deleted' );
 				} elseif ( 'c4p-logs--export-csv' === $action && wp_verify_nonce( $nonce, 'bulk-logs' ) ) {
