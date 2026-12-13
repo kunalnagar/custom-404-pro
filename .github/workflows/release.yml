@@ -1,3 +1,21 @@
+# Release to WordPress.org
+#
+# What:     Deploys the tagged release to the WordPress.org plugin SVN (trunk,
+#           tags/<version>, assets), then attaches the generated plugin zip to
+#           the GitHub release.
+# Triggers: A GitHub release being published. Merging to master does not
+#           release anything.
+# Secrets:  SVN_USERNAME, SVN_PASSWORD (WordPress.org committer credentials).
+#           GITHUB_TOKEN is provided automatically.
+#
+# Every third-party action is pinned to a full commit SHA, with the version it
+# corresponds to in a trailing comment. Tags and branches are mutable: whoever
+# controls the action's repository could change the code that runs here, with
+# the WordPress.org credentials in its environment. WorkflowPinningTest fails
+# the build if a mutable reference is reintroduced. To update an action,
+# resolve the new release tag to its commit SHA and update both the SHA and the
+# comment.
+
 name: Release to WordPress.org
 
 on:
@@ -10,17 +28,17 @@ jobs:
     runs-on: ubuntu-latest
     steps:
     - name: Checkout code
-      uses: actions/checkout@v2
+      uses: actions/checkout@0717577d45739eb3c851188b29f50ed6c0b2194e # v2.8.0
     - name: WordPress Plugin Deploy
       id: deploy
-      uses: 10up/action-wordpress-plugin-deploy@stable
+      uses: 10up/action-wordpress-plugin-deploy@54bd289b8525fd23a5c365ec369185f2966529c2 # 2.3.0
       with:
         generate-zip: true
       env:
         SVN_USERNAME: ${{ secrets.SVN_USERNAME }}
         SVN_PASSWORD: ${{ secrets.SVN_PASSWORD }}
     - name: Upload release asset
-      uses: actions/upload-release-asset@v1
+      uses: actions/upload-release-asset@e8f9f06c4b078e705bd2ea027f0926603fc9b4d5 # v1.0.2
       env:
         GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       with:
