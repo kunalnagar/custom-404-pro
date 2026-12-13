@@ -159,11 +159,15 @@ class Helpers {
 	/**
 	 * Generates an admin notice HTML string.
 	 *
+	 * @deprecated 3.16.3 Unused since notices became codes (see
+	 *             AdminClass::notice_message()). It also inserts both arguments
+	 *             unescaped. To be removed in 4.0.0.
 	 * @param string $type    Notice type (success, error, warning, info).
 	 * @param string $message Notice message.
 	 * @return string HTML for the notice.
 	 */
 	public function admin_notice( $type, $message ) {
+		_deprecated_function( __METHOD__, '3.16.3', 'wp_admin_notice()' );
 		$html  = '';
 		$html .= '<div class="notice notice-' . $type . '">';
 		$html .= '   <p>' . $message . '</p>';
@@ -186,9 +190,12 @@ class Helpers {
 	/**
 	 * Returns the count of legacy log posts.
 	 *
+	 * @deprecated 3.16.3 Logs have not been stored as c4p_log posts since 3.0,
+	 *             and nothing calls this. To be removed in 4.0.0.
 	 * @return int Number of old log posts.
 	 */
 	public function get_old_logs_count() {
+		_deprecated_function( __METHOD__, '3.16.3' );
 		global $wpdb;
 		$query  = $wpdb->prepare( "SELECT COUNT(*) FROM {$wpdb->prefix}posts WHERE post_type = %s", 'c4p_log' ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
 		$result = $wpdb->get_var( $query ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared
@@ -198,9 +205,12 @@ class Helpers {
 	/**
 	 * Deletes legacy log posts by ID.
 	 *
+	 * @deprecated 3.16.3 Logs have not been stored as c4p_log posts since 3.0,
+	 *             and nothing calls this. To be removed in 4.0.0.
 	 * @param array $log_ids Array of post IDs to delete.
 	 */
 	public function delete_old_logs( $log_ids ) {
+		_deprecated_function( __METHOD__, '3.16.3', 'wp_delete_post()' );
 		foreach ( $log_ids as $id ) {
 			wp_delete_post( $id, true );
 		}
@@ -233,7 +243,10 @@ class Helpers {
 		}
 		if ( ! is_wp_error( $result ) ) {
 			if ( ! empty( $is_deleting_old ) && $is_deleting_old ) {
-				self::delete_old_logs( $log_ids );
+				// Inlined rather than calling the deprecated delete_old_logs().
+				foreach ( $log_ids as $id ) {
+					wp_delete_post( $id, true );
+				}
 			}
 		}
 		return $result;
