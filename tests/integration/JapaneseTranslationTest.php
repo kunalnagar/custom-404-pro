@@ -16,6 +16,13 @@
 class C404P_Integration_JapaneseTranslationTest extends WP_UnitTestCase {
 
 	/**
+	 * The locale switcher WordPress booted with.
+	 *
+	 * @var WP_Locale_Switcher
+	 */
+	private $original_switcher;
+
+	/**
 	 * Switches to Japanese and loads the bundled translation.
 	 */
 	public function setUp(): void {
@@ -25,7 +32,13 @@ class C404P_Integration_JapaneseTranslationTest extends WP_UnitTestCase {
 		ActivateClass::initialize_options();
 
 		// The test install has no Japanese core files, so declare ja available.
+		// WP_Locale_Switcher reads the available languages once, when it is
+		// built, so build a fresh one after adding the filter. Its hooks are
+		// removed when WP_UnitTestCase restores the hooks after each test.
 		add_filter( 'get_available_languages', array( $this, 'add_japanese' ) );
+		$this->original_switcher = $GLOBALS['wp_locale_switcher'];
+		$GLOBALS['wp_locale_switcher'] = new WP_Locale_Switcher();
+		$GLOBALS['wp_locale_switcher']->init();
 		$this->assertTrue( switch_to_locale( 'ja' ), 'Could not switch to ja.' );
 		$this->assertTrue(
 			load_textdomain( 'custom-404-pro', dirname( __DIR__, 2 ) . '/languages/custom-404-pro-ja.mo', 'ja' ),
@@ -40,6 +53,7 @@ class C404P_Integration_JapaneseTranslationTest extends WP_UnitTestCase {
 		global $wpdb;
 		unload_textdomain( 'custom-404-pro' );
 		restore_current_locale();
+		$GLOBALS['wp_locale_switcher'] = $this->original_switcher;
 		remove_filter( 'get_available_languages', array( $this, 'add_japanese' ) );
 		$_GET     = array();
 		$_REQUEST = array();
