@@ -1,7 +1,8 @@
 # Integration Tests
 #
 # What:     The integration suite against real WordPress and MySQL: the
-#           oldest supported WordPress, the release readme.txt declares as
+#           oldest supported WordPress (on the oldest supported PHP, and on
+#           PHP 8.1), the release readme.txt declares as
 #           "Tested up to", the one before it, latest, nightly (allowed to
 #           fail), the newest PHP, and a Multisite run.
 # Triggers: Every pull request, pushes to master, and manual dispatch (used
@@ -45,8 +46,12 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          # The plugin's minimum WordPress ("Requires at least"). Keep the two in
-          # step: IntegrationWorkflowTest fails the build when they differ.
+          # The plugin's minimum PHP ("Requires PHP") on its minimum WordPress
+          # ("Requires at least"). IntegrationWorkflowTest fails the build when
+          # this pair and the plugin header differ.
+          - php: '7.4'
+            wp: '6.4'
+          # The minimum WordPress on PHP 8.
           - php: '8.1'
             wp: '6.4'
           # The release readme.txt declares as "Tested up to". Pinned explicitly

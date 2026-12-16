@@ -61,4 +61,25 @@ class IntegrationWorkflowTest extends TestCase {
 		usort( $tested[1], 'version_compare' );
 		$this->assertSame( $declared[1], $tested[1][0], 'The oldest WordPress in integration.yml must equal "Requires at least".' );
 	}
+
+	/**
+	 * One job runs the declared minimum PHP on the declared minimum WordPress.
+	 *
+	 * The unit tests stub WordPress, so they can pass on a PHP version where
+	 * the plugin fails inside the real thing. Until this job was added the
+	 * oldest PHP tested against real WordPress was 8.1, while the plugin
+	 * header promised 7.4.
+	 */
+	public function test_matrix_runs_the_minimum_php_on_the_minimum_wordpress() {
+		$header = file_get_contents( dirname( __DIR__ ) . '/custom-404-pro.php' );
+		$this->assertSame( 1, preg_match( '/^\s*\*\s*Requires at least:\s*([\d.]+)\s*$/m', $header, $wp ), 'Could not read Requires at least from the plugin header.' );
+		$this->assertSame( 1, preg_match( '/^\s*\*\s*Requires PHP:\s*([\d.]+)\s*$/m', $header, $php ), 'Could not read Requires PHP from the plugin header.' );
+
+		preg_match_all( "/^\s+- php:\s*'([^']+)'\s*\n\s+wp:\s*'([^']+)'\s*$/m", $this->workflow(), $jobs, PREG_SET_ORDER );
+		$pairs = array();
+		foreach ( $jobs as $job ) {
+			$pairs[] = $job[1] . ' on ' . $job[2];
+		}
+		$this->assertContains( $php[1] . ' on ' . $wp[1], $pairs, 'integration.yml must run "Requires PHP" on "Requires at least".' );
+	}
 }
