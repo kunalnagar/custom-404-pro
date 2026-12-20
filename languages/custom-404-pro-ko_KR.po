@@ -80,7 +80,7 @@ msgstr "모든 로그를 삭제했습니다!"
 #, php-format
 msgid "Pruned %d log row."
 msgid_plural "Pruned %d log rows."
-msgstr[0] "로그 %d개 행을 정리했습니다."
+msgstr[0] "로그 %d개를 정리했습니다."
 
 #: admin/class-adminclass.php:488
 msgid "The 404 log is not linked to user accounts or email addresses, so WordPress's personal data export and erasure tools cannot find it. To remove someone's entries, search the log for their IP address and delete the results."
@@ -137,7 +137,7 @@ msgstr "경로"
 
 #: admin/class-logsclass.php:259
 msgid "Created"
-msgstr "생성일"
+msgstr "기록 일시"
 
 #: admin/class-logsclass.php:343 admin/class-logsclass.php:375
 msgid "Delete"
@@ -167,7 +167,7 @@ msgstr "Custom 404 Pro 정보"
 
 #: admin/views/about.php:29
 msgid "About the Author"
-msgstr "제작자 소개"
+msgstr "작성자 소개"
 
 #: admin/views/about.php:37
 msgid "Hi."
@@ -207,7 +207,7 @@ msgstr "버전:"
 
 #: admin/views/about.php:90
 msgid "Author:"
-msgstr "제작자:"
+msgstr "작성자:"
 
 #: admin/views/about.php:96
 msgid "Email:"
@@ -346,7 +346,7 @@ msgstr "매일 정리할 때 이 일수보다 오래된 로그 항목을 삭제�
 
 #: admin/views/settings-general.php:157 admin/views/settings-global-redirect.php:94
 msgid "Save Changes"
-msgstr "변경사항 저장"
+msgstr "변경 사항 저장"
 
 #: admin/views/settings-global-redirect.php:32
 msgid "Mode"
@@ -394,7 +394,7 @@ msgstr "올바른 URL을 입력하세요. 예: https://google.com"
 
 #: admin/views/settings-global-redirect.php:101
 msgid "<b>Note: </b>To revert back to the default setting, please choose <b>None</b> from the list and <b>Save Changes</b>."
-msgstr "<b>참고: </b>기본 설정으로 되돌리려면 목록에서 <b>없음</b>을 고르고 <b>변경사항 저장</b>을 누르세요."
+msgstr "<b>참고: </b>기본 설정으로 되돌리려면 목록에서 <b>없음</b>을 고르고 <b>변경 사항 저장</b>을 누르세요."
 
 #: admin/views/settings.php:19
 msgid "Settings sections"
