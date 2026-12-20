@@ -1,0 +1,409 @@
+# Korean translation of Custom 404 Pro.
+# Machine-assisted, following WordPress core's Korean translations and the
+# ko_KR glossary. Report wording problems at
+# https://github.com/kunalnagar/custom-404-pro/issues
+# A WordPress.org language pack, once one exists, takes precedence over this file.
+msgid ""
+msgstr ""
+"Project-Id-Version: Custom 404 Pro 3.18.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/custom-404-pro\n"
+"POT-Creation-Date: 2026-12-13T23:54:46+00:00\n"
+"PO-Revision-Date: 2026-12-20 00:00+0000\n"
+"Last-Translator: Custom 404 Pro contributors\n"
+"Language-Team: Korean\n"
+"Language: ko_KR\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Domain: custom-404-pro\n"
+
+#. Plugin Name of the plugin
+#: custom-404-pro.php admin/class-adminclass.php:36 admin/class-adminclass.php:493
+msgid "Custom 404 Pro"
+msgstr "Custom 404 Pro"
+
+#. Plugin URI of the plugin
+#: custom-404-pro.php
+msgid "https://wordpress.org/plugins/custom-404-pro/"
+msgstr "https://ko.wordpress.org/plugins/custom-404-pro/"
+
+#. Description of the plugin
+#: custom-404-pro.php
+msgid "Override the default 404 page with any page or a custom URL from the Admin Panel."
+msgstr "관리자 패널에서 기본 404 페이지를 원하는 페이지나 사용자 정의 URL로 바꿉니다."
+
+#. Author of the plugin
+#: custom-404-pro.php
+msgid "Kunal Nagar"
+msgstr "Kunal Nagar"
+
+#. Author URI of the plugin
+#: custom-404-pro.php
+msgid "https://www.kunalnagar.in"
+msgstr "https://www.kunalnagar.in"
+
+#: admin/class-adminclass.php:37 admin/views/logs.php:24
+msgid "Logs"
+msgstr "로그"
+
+#: admin/class-adminclass.php:38 admin/views/settings.php:18
+msgid "Settings"
+msgstr "설정"
+
+#: admin/class-adminclass.php:39
+msgid "About"
+msgstr "정보"
+
+#: admin/class-adminclass.php:149
+msgid "Saved!"
+msgstr "저장했습니다!"
+
+#: admin/class-adminclass.php:151
+msgid "Please enter a valid URL starting with http:// or https://."
+msgstr "http:// 또는 https://로 시작하는 올바른 URL을 입력하세요."
+
+#: admin/class-adminclass.php:153
+msgid "Log(s) successfully deleted!"
+msgstr "로그를 삭제했습니다!"
+
+#: admin/class-adminclass.php:155
+msgid "Please select a few logs to delete and try again."
+msgstr "삭제할 로그를 선택한 뒤 다시 시도하세요."
+
+#: admin/class-adminclass.php:157
+msgid "All Logs successfully deleted!"
+msgstr "모든 로그를 삭제했습니다!"
+
+#. translators: %d: number of log rows pruned
+#: admin/class-adminclass.php:163
+#, php-format
+msgid "Pruned %d log row."
+msgid_plural "Pruned %d log rows."
+msgstr[0] "로그 %d개 행을 정리했습니다."
+
+#: admin/class-adminclass.php:488
+msgid "The 404 log is not linked to user accounts or email addresses, so WordPress's personal data export and erasure tools cannot find it. To remove someone's entries, search the log for their IP address and delete the results."
+msgstr "404 로그는 사용자 계정이나 이메일 주소와 연결되어 있지 않아 워드프레스의 개인 데이터 내보내기·지우기 도구로는 찾을 수 없습니다. 특정인의 기록을 지우려면 로그에서 그 사람의 IP 주소를 검색한 뒤 결과를 삭제하세요."
+
+#: admin/class-adminclass.php:489
+msgid "Suggested text:"
+msgstr "제안 문구:"
+
+#: admin/class-adminclass.php:490
+msgid "When you request a page on this site that does not exist, we may record the request so that broken links can be found and fixed. The record holds the address you requested, the page that linked to it, your browser's user agent string, the time, and your IP address."
+msgstr "이 사이트에 없는 페이지를 요청하면, 깨진 링크를 찾아 고칠 수 있도록 그 요청을 기록할 수 있습니다. 기록에는 요청한 주소, 그 주소로 연결한 페이지, 브라우저의 사용자 에이전트 문자열, 시간, IP 주소가 담깁니다."
+
+#: admin/class-adminclass.php:491
+msgid "These records are stored in this site's database, are not shared with third parties, and are deleted after the retention period the site has set, or by an administrator. The site administrator may also receive them by email."
+msgstr "이 기록은 사이트 데이터베이스에 저장되며 제3자와 공유하지 않고, 사이트에서 정한 보존 기간이 지나거나 관리자가 지우면 삭제됩니다. 사이트 관리자가 이메일로 기록을 받을 수도 있습니다."
+
+#: admin/class-adminclass.php:594
+msgid "Here are the 404 Log Details:"
+msgstr "404 로그 상세 정보입니다:"
+
+#: admin/class-adminclass.php:597
+msgid "Site"
+msgstr "사이트"
+
+#: admin/class-adminclass.php:601
+msgid "User IP"
+msgstr "사용자 IP"
+
+#: admin/class-adminclass.php:605
+msgid "404 Path"
+msgstr "404 경로"
+
+#: admin/class-adminclass.php:609 admin/class-logsclass.php:257
+msgid "Referer"
+msgstr "리퍼러"
+
+#: admin/class-adminclass.php:613 admin/class-logsclass.php:258
+msgid "User Agent"
+msgstr "사용자 에이전트"
+
+#. translators: email subject sent to the site admin when a 404 is logged
+#: admin/class-adminclass.php:620
+msgid "404 Error on Site"
+msgstr "사이트에서 404 오류 발생"
+
+#: admin/class-logsclass.php:255
+msgid "IP"
+msgstr "IP"
+
+#: admin/class-logsclass.php:256
+msgid "Path"
+msgstr "경로"
+
+#: admin/class-logsclass.php:259
+msgid "Created"
+msgstr "생성일"
+
+#: admin/class-logsclass.php:343 admin/class-logsclass.php:375
+msgid "Delete"
+msgstr "삭제"
+
+#. translators: %s: the 404 path recorded in this log row
+#: admin/class-logsclass.php:364
+#, php-format
+msgid "Select log entry for %s"
+msgstr "%s 로그 항목 선택"
+
+#: admin/class-logsclass.php:376
+msgid "Delete All"
+msgstr "모두 삭제"
+
+#: admin/class-logsclass.php:377
+msgid "Export All (.csv)"
+msgstr "모두 내보내기 (.csv)"
+
+#: admin/views/about.php:19 admin/views/about.php:69
+msgid "(opens in a new tab)"
+msgstr "(새 탭에서 열림)"
+
+#: admin/views/about.php:24
+msgid "Custom 404 Pro Info"
+msgstr "Custom 404 Pro 정보"
+
+#: admin/views/about.php:29
+msgid "About the Author"
+msgstr "제작자 소개"
+
+#: admin/views/about.php:37
+msgid "Hi."
+msgstr "안녕하세요."
+
+#. translators: %s: the author's name, in bold
+#: admin/views/about.php:41
+#, php-format
+msgid "My name is %s and I'm a Front-End Web Developer."
+msgstr "저는 프런트엔드 웹 개발자 %s입니다."
+
+#. translators: 1: opening link tag, 2: closing link tag
+#: admin/views/about.php:49
+#, php-format
+msgid "For more info and résumé, you can visit my %1$swebsite%2$s."
+msgstr "더 많은 정보와 이력서는 제 %1$s웹사이트%2$s에서 볼 수 있습니다."
+
+#: admin/views/about.php:63
+msgid "Like the plugin?"
+msgstr "플러그인이 마음에 드시나요?"
+
+#: admin/views/about.php:68
+msgid "Donate with PayPal"
+msgstr "PayPal로 후원하기"
+
+#: admin/views/about.php:75
+msgid "Plugin Info"
+msgstr "플러그인 정보"
+
+#: admin/views/about.php:78
+msgid "Name:"
+msgstr "이름:"
+
+#: admin/views/about.php:84
+msgid "Version:"
+msgstr "버전:"
+
+#: admin/views/about.php:90
+msgid "Author:"
+msgstr "제작자:"
+
+#: admin/views/about.php:96
+msgid "Email:"
+msgstr "이메일:"
+
+#: admin/views/about.php:102
+msgid "Need help?"
+msgstr "도움이 필요하신가요?"
+
+#: admin/views/about.php:104
+msgid "Create an Issue"
+msgstr "이슈 만들기"
+
+#. translators: %d: number of log rows
+#: admin/views/logs.php:31
+#, php-format
+msgid "Total log entries: %d"
+msgstr "전체 로그 항목: %d개"
+
+#. translators: 1: current log count, 2: max log count
+#: admin/views/logs.php:48
+#, php-format
+msgid "Log table is at %1$d of %2$d rows (90%% threshold reached). Consider pruning or raising the Max Log Count setting."
+msgstr "로그 테이블이 %2$d개 중 %1$d개 행을 사용하고 있습니다(90%% 기준 도달). 로그를 정리하거나 최대 로그 수 설정을 늘리는 것을 고려하세요."
+
+#: admin/views/logs.php:61
+msgid "Prune Logs Now"
+msgstr "지금 로그 정리"
+
+#. translators: %d: number of log rows
+#: admin/views/logs.php:74
+#, php-format
+msgid "Permanently delete %d log entry?"
+msgid_plural "Permanently delete all %d log entries?"
+msgstr[0] "로그 항목 %d개를 모두 영구 삭제할까요?"
+
+#: admin/views/logs.php:80
+msgid "This cannot be undone. Export them first if you may need them later."
+msgstr "이 작업은 되돌릴 수 없습니다. 나중에 필요할 수 있다면 먼저 내보내세요."
+
+#: admin/views/logs.php:86
+msgid "Delete All Logs"
+msgstr "모든 로그 삭제"
+
+#: admin/views/logs.php:87
+msgid "Cancel"
+msgstr "취소"
+
+#: admin/views/logs.php:97
+msgid "Search"
+msgstr "검색"
+
+#: admin/views/settings-general.php:27
+msgid "Email"
+msgstr "이메일"
+
+#: admin/views/settings-general.php:33
+msgid "If you check this, <b>and logging is enabled</b>, an email will be sent on every error log on the admin's email account. If you're just starting out, it is recommended you uncheck this. Enable it based on your error volume to avoid flooding of your email inbox."
+msgstr "이 항목을 선택하고 <b>로깅이 켜져 있으면</b>, 오류가 기록될 때마다 관리자 이메일 계정으로 이메일이 발송됩니다. 처음 시작하는 경우에는 선택하지 않는 것을 권장합니다. 받은편지함이 넘치지 않도록 오류 양에 따라 켜세요."
+
+#: admin/views/settings-general.php:43
+msgid "Email Notification Cooldown"
+msgstr "이메일 알림 대기 시간"
+
+#: admin/views/settings-general.php:46
+msgid "15 minutes"
+msgstr "15분"
+
+#: admin/views/settings-general.php:47
+msgid "30 minutes"
+msgstr "30분"
+
+#: admin/views/settings-general.php:48
+msgid "1 hour"
+msgstr "1시간"
+
+#: admin/views/settings-general.php:49
+msgid "6 hours"
+msgstr "6시간"
+
+#: admin/views/settings-general.php:50
+msgid "24 hours"
+msgstr "24시간"
+
+#: admin/views/settings-general.php:55
+msgid "Only applies when <b>Email</b> is enabled. After a notification email is sent, no further emails will be sent for the selected duration. This prevents inbox flooding during bot crawls or traffic spikes."
+msgstr "<b>이메일</b>이 켜져 있을 때만 적용됩니다. 알림 이메일을 보낸 뒤 선택한 시간 동안은 이메일을 더 보내지 않습니다. 봇 크롤링이나 트래픽이 몰릴 때 받은편지함이 넘치는 것을 막아 줍니다."
+
+#: admin/views/settings-general.php:65
+msgid "Logging Status"
+msgstr "로깅 상태"
+
+#: admin/views/settings-general.php:69
+msgid "Enabled"
+msgstr "사용"
+
+#: admin/views/settings-general.php:72
+msgid "Disabled"
+msgstr "사용 안 함"
+
+#: admin/views/settings-general.php:78
+msgid "If logging status is <b>Enabled</b>, the plugin will capture logs. If the logging status is <b>Disabled</b>, the plugin will stop capturing logs. Please note that your previous logs will <b>NOT</b> be deleted. You may do so from the <b>Logs</b> page."
+msgstr "로깅 상태가 <b>사용</b>이면 플러그인이 로그를 수집합니다. 로깅 상태가 <b>사용 안 함</b>이면 로그 수집을 멈춥니다. 이전 로그는 삭제되지 <b>않습니다</b>. 로그는 <b>로그</b> 페이지에서 삭제할 수 있습니다."
+
+#: admin/views/settings-general.php:88
+msgid "Log IP"
+msgstr "IP 기록"
+
+#: admin/views/settings-general.php:94
+msgid "By default, the IP address of the 404 user agent is captured. If you would like to disable this for privacy reasons, please uncheck this box. When no IP is recorded, it will appear as <b>N/A</b> in the Logs Table as well as the email."
+msgstr "기본적으로 404 사용자 에이전트의 IP 주소를 수집합니다. 개인정보 보호를 위해 이 기능을 끄려면 이 상자의 선택을 해제하세요. IP를 기록하지 않으면 로그 테이블과 이메일에 <b>N/A</b>로 표시됩니다."
+
+#: admin/views/settings-general.php:104
+msgid "Redirect Code"
+msgstr "리디렉션 코드"
+
+#: admin/views/settings-general.php:117
+msgid "When a 404 occurs and a redirect mode has been set, it will be performed using this status code."
+msgstr "404가 발생하고 리디렉션 방식이 설정되어 있으면 이 상태 코드로 리디렉션합니다."
+
+#: admin/views/settings-general.php:122
+msgid "Max Log Count"
+msgstr "최대 로그 수"
+
+#: admin/views/settings-general.php:128
+msgid "Maximum number of log rows to keep. When the table exceeds this limit, the oldest rows are deleted automatically during the daily cleanup. Set to <b>0</b> to disable (no limit)."
+msgstr "보관할 최대 로그 행 수입니다. 테이블이 이 한도를 넘으면 매일 정리할 때 가장 오래된 행부터 자동으로 삭제됩니다. 끄려면 <b>0</b>으로 설정하세요(제한 없음)."
+
+#: admin/views/settings-general.php:138
+msgid "Max Log Age (days)"
+msgstr "최대 로그 보관 기간(일)"
+
+#: admin/views/settings-general.php:144
+msgid "Delete log entries older than this many days during the daily cleanup. Set to <b>0</b> to disable (keep forever)."
+msgstr "매일 정리할 때 이 일수보다 오래된 로그 항목을 삭제합니다. 끄려면 <b>0</b>으로 설정하세요(계속 보관)."
+
+#: admin/views/settings-general.php:157 admin/views/settings-global-redirect.php:94
+msgid "Save Changes"
+msgstr "변경사항 저장"
+
+#: admin/views/settings-global-redirect.php:32
+msgid "Mode"
+msgstr "방식"
+
+#: admin/views/settings-global-redirect.php:35
+msgid "None"
+msgstr "없음"
+
+#: admin/views/settings-global-redirect.php:37
+msgid "WordPress Page"
+msgstr "워드프레스 페이지"
+
+#: admin/views/settings-global-redirect.php:40
+msgid "URL"
+msgstr "URL"
+
+#: admin/views/settings-global-redirect.php:46
+msgid "<b>WordPress Page:</b> Select any WordPress page as a redirect page."
+msgstr "<b>워드프레스 페이지:</b> 워드프레스 페이지 중 하나를 리디렉션 페이지로 선택합니다."
+
+#: admin/views/settings-global-redirect.php:56
+msgid "<b>URL:</b> Redirect chosen error requests to a specific URL"
+msgstr "<b>URL:</b> 해당 오류 요청을 특정 URL로 리디렉션합니다"
+
+#: admin/views/settings-global-redirect.php:66
+msgid "Select a Page"
+msgstr "페이지 선택"
+
+#: admin/views/settings-global-redirect.php:69
+msgid "None (Default Error Page)"
+msgstr "없음 (기본 오류 페이지)"
+
+#: admin/views/settings-global-redirect.php:77
+msgid "The Default error page will be replaced by the page you choose in this list."
+msgstr "기본 오류 페이지가 이 목록에서 고른 페이지로 바뀝니다."
+
+#: admin/views/settings-global-redirect.php:82
+msgid "Enter a URL"
+msgstr "URL 입력"
+
+#: admin/views/settings-global-redirect.php:86
+msgid "Enter a valid URL, for e.g. https://google.com"
+msgstr "올바른 URL을 입력하세요. 예: https://google.com"
+
+#: admin/views/settings-global-redirect.php:101
+msgid "<b>Note: </b>To revert back to the default setting, please choose <b>None</b> from the list and <b>Save Changes</b>."
+msgstr "<b>참고: </b>기본 설정으로 되돌리려면 목록에서 <b>없음</b>을 고르고 <b>변경사항 저장</b>을 누르세요."
+
+#: admin/views/settings.php:19
+msgid "Settings sections"
+msgstr "설정 섹션"
+
+#: admin/views/settings.php:23
+msgid "Redirect"
+msgstr "리디렉션"
+
+#: admin/views/settings.php:24
+msgid "General"
+msgstr "일반"
