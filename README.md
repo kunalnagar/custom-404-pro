@@ -138,6 +138,9 @@ Like the plugin? [Buy me a coffee via PayPal](https://www.paypal.me/kunalnagar/1
 
 See [WordPress.org changelog](https://wordpress.org/plugins/custom-404-pro/changelog/) for the full history.
 
+### 3.19.0
+- Bundled Korean translation, contributed by a community translator (#155). A WordPress.org language pack takes precedence once one exists.
+
 ### 3.18.0
 - Bundled Japanese translation (machine-assisted; a WordPress.org language pack takes precedence once one exists).
 - New [translation guide](CONTRIBUTING.md#translations), translation issue form, and `composer i18n:update` / `composer i18n:compile` helpers.
