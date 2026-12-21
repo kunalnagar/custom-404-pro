@@ -53,6 +53,8 @@ Use the WordPress locale code, such as `de_DE`, `fr_FR`, `pt_BR` or `ja`. [trans
 
   Both routes set the `Language` and `Plural-Forms` headers the checks require. Copying the `.pot` by hand does not.
 
+  A new language also needs an integration test that loads it in WordPress. Copy `tests/integration/KoreanTranslationTest.php` to `tests/integration/<Language>TranslationTest.php`, then change the locale, the file name and the expected strings to your translations. It runs in CI; you don't need WordPress or MySQL locally.
+
 **Fix an existing translation**
 
 Edit the `msgstr` lines in the `.po`.
@@ -74,6 +76,7 @@ Commit both the `.po` and the `.mo`, then open a pull request. WordPress only re
 - every entry still exists in `languages/custom-404-pro.pot`;
 - the `.mo` holds exactly what the `.po` says;
 - no `<script>`, `javascript:`, event handlers, `<iframe>` or `eval(` in any translation. A few strings are printed through `wp_kses_post()`.
+- every bundled language has an integration test that switches to its locale and loads its `.mo` in WordPress.
 
 Untranslated strings are allowed; they show in English.
 

@@ -142,7 +142,7 @@ class TranslationFilesTest extends TestCase {
 			$code  = file_get_contents( $test );
 			$found = $found || ( false !== strpos( $code, "'/" . $mo . "'" ) && false !== strpos( $code, "switch_to_locale( '" . $locale . "' )" ) );
 		}
-		$this->assertTrue( $found, 'Add tests/integration/<Language>TranslationTest.php that switches to ' . $locale . ' and loads ' . $mo . ' (see JapaneseTranslationTest.php).' );
+		$this->assertTrue( $found, 'Add tests/integration/<Language>TranslationTest.php that switches to ' . $locale . ' and loads ' . $mo . ' (see CONTRIBUTING.md, "Start a new language").' );
 	}
 
 	/**
