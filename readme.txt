@@ -4,7 +4,7 @@ Donate link: https://www.paypal.me/kunalnagar88/10
 Tags: 404, redirect, custom 404, error page, logging
 Requires at least: 6.4
 Tested up to: 7.2
-Stable tag: 3.18.0
+Stable tag: 3.19.0
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -104,6 +104,9 @@ Updates the logs table once, on the first admin page load after updating (about 
 Confirms compatibility with WordPress 7.1. The declared minimum WordPress version has been corrected from 3.0.1 to 5.0 to match what the plugin actually supports.
 
 == Changelog ==
+
+= 3.19.0 =
+* New: the plugin's screens, notices and emails are available in Korean, contributed by a community translator. Sites set to Korean pick it up automatically. Please report wording that reads oddly on GitHub. Once a Korean language pack is published on translate.wordpress.org, WordPress uses that instead.
 
 = 3.18.0 =
 * New: the plugin's screens, notices and emails are available in Japanese. Sites set to Japanese pick it up automatically. The translation is machine-assisted; please report wording that reads oddly on GitHub. Once a Japanese language pack is published on translate.wordpress.org, WordPress uses that instead.
