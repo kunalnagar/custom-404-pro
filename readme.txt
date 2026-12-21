@@ -80,7 +80,7 @@ Always uninstall the plugin from the **Plugins** screen (do not delete the folde
 
 = Is the plugin available in my language? =
 
-Japanese is included. Other languages are translated by volunteers on [translate.wordpress.org](https://translate.wordpress.org/projects/wp-plugins/custom-404-pro/), and anyone with a WordPress.org account can help. Once a language is 90% translated, WordPress installs it on sites in that language automatically. To report a wrong translation, open an issue on [GitHub](https://github.com/kunalnagar/custom-404-pro/issues/new?template=translation.yml).
+Japanese and Korean are included. Other languages are translated by volunteers on [translate.wordpress.org](https://translate.wordpress.org/projects/wp-plugins/custom-404-pro/), and anyone with a WordPress.org account can help. Once a language is 90% translated, WordPress installs it on sites in that language automatically. To report a wrong translation, open an issue on [GitHub](https://github.com/kunalnagar/custom-404-pro/issues/new?template=translation.yml).
 
 = How do I report a bug or request a feature? =
 

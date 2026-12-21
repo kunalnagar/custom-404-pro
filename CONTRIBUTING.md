@@ -12,6 +12,7 @@ The plugin has 92 strings, under the text domain `custom-404-pro`.
 | Language | How it reaches sites |
 |---|---|
 | Japanese (`ja`) | Bundled in the plugin: `languages/custom-404-pro-ja.po` |
+| Korean (`ko_KR`) | Bundled in the plugin: `languages/custom-404-pro-ko_KR.po` |
 | Every other language | [translate.wordpress.org](https://translate.wordpress.org/projects/wp-plugins/custom-404-pro/), once one reaches 90% |
 
 ### Translate on translate.wordpress.org (recommended)
@@ -35,7 +36,7 @@ Open a [translation issue](https://github.com/kunalnagar/custom-404-pro/issues/n
 
 ### Send a translation as a pull request
 
-Use this route to fix the bundled Japanese file, or to bundle another language. You'll need [Poedit](https://poedit.net/), or GNU gettext (`brew install gettext` or `apt-get install gettext`).
+Use this route to fix a bundled file (Japanese or Korean), or to bundle another language. You'll need [Poedit](https://poedit.net/), or GNU gettext (`brew install gettext` or `apt-get install gettext`).
 
 **Start a new language**
 

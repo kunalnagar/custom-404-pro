@@ -114,7 +114,7 @@ You can disable IP logging with the **Log IP** checkbox under General settings. 
 
 ## Contributing Translations
 
-Japanese is bundled with the plugin. Every other language comes from [translate.wordpress.org](https://translate.wordpress.org/projects/wp-plugins/custom-404-pro/): anyone with a WordPress.org account can translate there, and a language ships automatically once it is 90% approved.
+Japanese and Korean are bundled with the plugin. Every other language comes from [translate.wordpress.org](https://translate.wordpress.org/projects/wp-plugins/custom-404-pro/): anyone with a WordPress.org account can translate there, and a language ships automatically once it is 90% approved.
 
 To report a wrong translation, open a [translation issue](https://github.com/kunalnagar/custom-404-pro/issues/new?template=translation.yml). To send translation files as a pull request, or to update them when strings change, see [CONTRIBUTING.md](CONTRIBUTING.md#translations).
 
