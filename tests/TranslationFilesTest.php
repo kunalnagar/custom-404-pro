@@ -123,6 +123,29 @@ class TranslationFilesTest extends TestCase {
 	}
 
 	/**
+	 * An integration test loads the bundled .mo in WordPress.
+	 *
+	 * These unit checks read the files with their own parser. Only an
+	 * integration test shows that WordPress loads the file and that the
+	 * plugin's screens come out translated: Korean was bundled (#155)
+	 * before one existed.
+	 *
+	 * @dataProvider po_files
+	 *
+	 * @param string $file Path to the .po file.
+	 */
+	public function test_an_integration_test_loads_the_mo( string $file ) {
+		$mo     = 'languages/' . basename( $file, '.po' ) . '.mo';
+		$locale = substr( basename( $file, '.po' ), strlen( 'custom-404-pro-' ) );
+		$found  = false;
+		foreach ( glob( dirname( __DIR__ ) . '/tests/integration/*TranslationTest.php' ) as $test ) {
+			$code  = file_get_contents( $test );
+			$found = $found || ( false !== strpos( $code, "'/" . $mo . "'" ) && false !== strpos( $code, "switch_to_locale( '" . $locale . "' )" ) );
+		}
+		$this->assertTrue( $found, 'Add tests/integration/<Language>TranslationTest.php that switches to ' . $locale . ' and loads ' . $mo . ' (see JapaneseTranslationTest.php).' );
+	}
+
+	/**
 	 * The compiled .mo holds exactly what the .po says.
 	 *
 	 * @dataProvider po_files
